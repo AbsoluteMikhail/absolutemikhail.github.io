@@ -14,7 +14,7 @@ interface Controller {
 }
 
 interface SpotifyApi {
-  createController(element: HTMLElement, options: { uri: string; width: string; height: number }, callback: (controller: Controller) => void): void;
+  createController(element: HTMLElement, options: { uri: string; width: string; height: number; theme: "dark" }, callback: (controller: Controller) => void): void;
 }
 
 let apiPromise: Promise<SpotifyApi> | undefined;
@@ -57,7 +57,7 @@ export default function MalenaPlayer({ locale }: { locale: StudioLocale }) {
     const target = node.appendChild(document.createElement("div"));
     loadSpotify().then(api => {
       if (!active) return;
-      api.createController(target, { uri: `spotify:track:${track.id}`, width: "100%", height: 80 }, instance => {
+      api.createController(target, { uri: `spotify:track:${track.id}`, width: "100%", height: 80, theme: "dark" }, instance => {
         if (!active) {
           instance.destroy();
           return;

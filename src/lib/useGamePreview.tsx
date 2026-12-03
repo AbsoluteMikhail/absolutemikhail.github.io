@@ -11,7 +11,6 @@ let previewGroup: ReturnType<typeof createPreviewGroup> | undefined;
 
 function createPreviewGroup() {
   const cards = new Map<Element, PreviewControls>();
-  // Insertion order remembers which cover most recently crossed the threshold.
   const visible = new Set<Element>();
   const mobile = window.matchMedia(mobilePreviewQuery);
   const hover = window.matchMedia(previewMediaQuery);
@@ -19,8 +18,17 @@ function createPreviewGroup() {
     if (document.hidden || document.body.classList.contains("modal-open")) {
       stopCurrentPreview?.();
     } else if (mobile.matches) {
-      const latest = Array.from(visible).pop();
-      if (latest) cards.get(latest)?.start();
+      let closest: Element | undefined;
+      let minDistance = Infinity;
+      for (const cover of visible) {
+        const { top, height } = cover.getBoundingClientRect();
+        const distance = Math.abs(top + height / 2 - window.innerHeight / 2);
+        if (distance <= minDistance) {
+          closest = cover;
+          minDistance = distance;
+        }
+      }
+      if (closest) cards.get(closest)?.start();
       else stopCurrentPreview?.();
     }
   };
@@ -33,6 +41,12 @@ function createPreviewGroup() {
     }
     updatePlayback();
   }, { threshold: [0, visibleFraction] });
+  // Multiple covers can stay above 60% while the viewport center moves between them.
+  const onViewportChange = () => {
+    if (mobile.matches && visible.size > 1) updatePlayback();
+  };
+  window.addEventListener("scroll", onViewportChange, { passive: true });
+  window.addEventListener("resize", onViewportChange);
   const onMediaChange = () => { stopCurrentPreview?.(); updatePlayback(); };
   const modalObserver = new MutationObserver(updatePlayback);
   modalObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -55,6 +69,8 @@ function createPreviewGroup() {
         }
         observer.disconnect();
         modalObserver.disconnect();
+        window.removeEventListener("scroll", onViewportChange);
+        window.removeEventListener("resize", onViewportChange);
         document.removeEventListener("visibilitychange", updatePlayback);
         mobile.removeEventListener("change", onMediaChange);
         hover.removeEventListener("change", onMediaChange);

@@ -61,7 +61,11 @@ describe("studio languages", () => {
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: title });
     expect(dialog).toHaveTextContent(album);
-    expect(within(dialog).getByRole("link")).toHaveAttribute("href", trigger.href);
+    const en = path === "/en/";
+    expect(dialog).toHaveTextContent(en ? "13 songs" : "13 песен");
+    expect(within(dialog).getByRole("link", { name: en ? "Listen to the album" : "Слушать альбом" })).toHaveAttribute("href", "https://band.link/malenanoctis");
+    expect(within(dialog).getByRole("link", { name: en ? "VK group" : "Группа ВК" })).toHaveAttribute("href", "https://vk.ru/malenanoctis");
+    expect(within(dialog).getByRole("link", { name: en ? "Chat with Malena" : "Поговорить с Маленой" })).toHaveAttribute("href", trigger.href);
     fireEvent.click(within(dialog).getByRole("button", { name: next }));
     expect(within(dialog).getByRole("status")).toHaveTextContent("2 / 6");
     fireEvent(dialog, new Event("cancel", { cancelable: true }));

@@ -1,7 +1,9 @@
 import { profileExperience } from "@/content/proof";
+import { malenaTracks } from "@/constants/malenaTracks";
 
 const malenaAlbum = { ru: "Рождённая помнить", en: "Born to Remember" };
 export const malenaAlbumUrl = "https://band.link/malenanoctis";
+export const malenaVkUrl = "https://vk.ru/malenanoctis";
 
 export const studioCopy = {
   ru: {
@@ -14,7 +16,8 @@ export const studioCopy = {
     player: { play: "Воспроизвести", pause: "Пауза", next: "Следующий трек", album: "Слушать альбом на BandLink", error: "Spotify недоступен. Открыть BandLink", close: "Закрыть плеер", loading: "Загрузка" },
     openMalena: "Открыть карточку Малены", malenaCategory: "TELEGRAM-БОТ",
     malenaDescription: "Малена живёт в нашем Telegram-чате и помогает нам готовить и выпускать посты. С ней можно поболтать. Она рисует и поёт.",
-    malenaAlbumNote: `«${malenaAlbum.ru}» — её первый альбом под именем MALENA NOCTIS.`,
+    malenaAlbumNote: `Под именем MALENA NOCTIS она выпустила свой первый альбом «${malenaAlbum.ru}». В нём ${malenaTracks.length} песен.`,
+    malenaListen: "Слушать альбом", malenaVk: "Группа ВК",
     gameTypes: ["Дуэли с отстрелом конечностей", "PSX-стайл хоррор"], cover: "Обложка игры",
     malena: "Малена", malenaType: "ИИ с характером", malenaAlt: "Малена играет на скрипке на фоне Земли с орбиты",
     moreGames: "Больше игр в Steam", manifestoKicker: "02 / МАНИФЕСТ", manifesto: ["СВОБОДА ДЕЛАТЬ", "ПО-СВОЕМУ."],
@@ -44,7 +47,8 @@ export const studioCopy = {
     player: { play: "Play", pause: "Pause", next: "Next track", album: "Listen to the album on BandLink", error: "Spotify unavailable. Open BandLink", close: "Close player", loading: "Loading" },
     openMalena: "Meet Malena and explore her gallery", malenaCategory: "TELEGRAM BOT",
     malenaDescription: "Malena lives in our Telegram chat and helps us write and publish posts. You can chat with her. She draws and sings, too.",
-    malenaAlbumNote: `${malenaAlbum.en} is her first album as MALENA NOCTIS.`,
+    malenaAlbumNote: `She released her debut album, ${malenaAlbum.en}, as MALENA NOCTIS. It features ${malenaTracks.length} songs.`,
+    malenaListen: "Listen to the album", malenaVk: "VK group",
     gameTypes: ["Duels with limb dismemberment", "PSX-style horror"], cover: "Game cover:",
     malena: "Malena", malenaType: "AI with attitude", malenaAlt: "Malena playing the violin with Earth visible from orbit behind her",
     moreGames: "More games on Steam", manifestoKicker: "02 / MANIFESTO", manifesto: ["THE FREEDOM TO", "DO IT OUR WAY."],

@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import Modal from "@/components/ui/modal";
 import { IconButton } from "@/components/ui/icon-button";
 import { buttonStyles } from "@/components/ui/button";
-import { studioCopy } from "@/constants/studioCopy";
+import { malenaAlbumUrl, malenaVkUrl, studioCopy } from "@/constants/studioCopy";
 import type { StudioLocale } from "@/lib/studioLocale";
 import { workshop } from "@/constants/workshop";
 import { cn } from "@/lib/utils";
@@ -52,6 +52,14 @@ const MalenaGallery = ({ onClose, studioLocale, returnFocusRef }: MalenaGalleryP
         {copy && <div className="studio-malena-about studio-game-body">
           <p className="studio-game-description">{copy.malenaDescription}</p>
           <p className="studio-game-description">{copy.malenaAlbumNote}</p>
+          <div className="mt-2 flex flex-wrap gap-x-5">
+            <a className="studio-text-link" href={malenaAlbumUrl} target="_blank" rel="noopener noreferrer">
+              {copy.malenaListen}<ArrowUpRight aria-hidden="true" />
+            </a>
+            <a className="studio-text-link" href={malenaVkUrl} target="_blank" rel="noopener noreferrer">
+              {copy.malenaVk}<ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
           <div className="studio-game-actions">
             <a href={workshop.malena.url} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "unstyled", size: "none", effect: "none", className: "studio-button" })}>
               {en ? "Chat with Malena" : workshop.malena.linkLabel}<ArrowUpRight aria-hidden="true" />

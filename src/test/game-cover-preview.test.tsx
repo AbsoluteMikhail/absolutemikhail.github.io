@@ -41,8 +41,12 @@ describe("game cover video previews", () => {
     }
     window.IntersectionObserver = Observer;
     try {
-      const { container } = render(<MemoryRouter><GameCoverPreview project={project} /><StudioMalenaCard locale="ru" /></MemoryRouter>);
-      const [video, malena] = container.querySelectorAll("video");
+      const { container } = render(<MemoryRouter>
+        <GameCoverPreview project={project} />
+        <GameCoverPreview project={{ ...project, slug: "middle" }} />
+        <StudioMalenaCard locale="ru" />
+      </MemoryRouter>);
+      const [video, middle, malena] = container.querySelectorAll("video");
       const rect = video.getBoundingClientRect();
       const intersect = (target: HTMLVideoElement, fraction: number) => act(() => notify({
         target, isIntersecting: fraction > 0, intersectionRatio: fraction,
@@ -71,6 +75,21 @@ describe("game cover video previews", () => {
       expect(video).toHaveClass("opacity-100");
       intersect(video, 0.59);
       expect(video).not.toHaveClass("opacity-100");
+
+      // All three stay eligible as the user scrolls down and back up.
+      const covers = [video, middle, malena];
+      let center = 0;
+      covers.forEach((cover, index) => {
+        vi.spyOn(cover, "getBoundingClientRect").mockImplementation(() => ({
+          ...rect, height: 100, top: window.innerHeight / 2 - 50 + (index - center) * 140,
+        }));
+        intersect(cover, 1);
+      });
+      for (center of [0, 1, 2, 1, 0]) {
+        fireEvent.scroll(window);
+        fireEvent.playing(covers[center]);
+        expect(covers.filter(cover => cover.classList.contains("opacity-100"))).toEqual([covers[center]]);
+      }
     } finally {
       window.IntersectionObserver = originalObserver;
     }
