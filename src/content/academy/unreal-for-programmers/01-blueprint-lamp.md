@@ -419,7 +419,19 @@ Actor — объект сцены, а компоненты дают ему ну�
 
 ### Применяем цвет в Construction Script
 
-Откройте вкладку **Construction Script** и перетащите туда компонент **Point Light**. Из ссылки на него создайте **Set Light Color**: компонент подключается к **Target**, а значение переменной **LightColor** — через **Get LightColor** к **New Light Color**. Белым проводом соедините вход выполнения Set Light Color с узлом Construction Script.
+Откройте **Construction Script** и перетащите **Point Light** из **Components** в граф. Потяните провод из синего выхода ссылки на компонент и найдите **Set Light Color**. Unreal подберёт узлы для этого типа и сразу подключит ссылку к **Target**. Подключите **Get LightColor** к **New Light Color**, а белый выход **Construction Script** — ко входу выполнения **Set Light Color**.
+
+### Как читать граф
+
+Посмотрите на три провода у **Set Light Color**. По каждому можно ответить на один вопрос.
+
+- **Когда меняем?** Белый провод идёт от **Construction Script** и запускает действие.
+- **Что меняем?** По синему проводу в **Target** приходит ссылка на **Point Light** именно этой лампы.
+- **Какой цвет ставим?** По проводу данных в **New Light Color** приходит цвет из переменной **LightColor**.
+
+Точно так же прочитаем **Set Visibility** в Event Graph. У него будет тот же **Target**, а значение **New Visibility** скажет, включаем свет или выключаем.
+
+### Проверяем настройки экземпляров
 
 Construction Script настраивает объект при его конструировании. В редакторе он также выполняется повторно при изменении свойств или трансформации экземпляра, поэтому цвет можно подбирать прямо на карте. Реакцию на вход персонажа оставляем в Event Graph.
 
@@ -431,8 +443,12 @@ Construction Script настраивает объект при его конст
 Мы уже сняли **Visible**, поэтому свет пока не освещает сцену. Для подбора цвета временно включите Visible у Point Light в Blueprint и скомпилируйте его. Сравните цвета двух экземпляров, затем снова снимите Visible и скомпилируйте перед проверкой overlap. Construction Script меняет цвет и яркость; включением света управляют события входа и выхода.
 :::
 
-:::tip Переменная должна использоваться
-Само наличие LightColor в списке переменных не меняет компонент света. Instance Editable открывает настройку экземпляра, а вызов Set Light Color в Construction Script применяет её к Point Light. Если связь не сделана, изменение переменной не перекрашивает свет.
+:::tip Куда делся свет?
+На занятии меняю цвет у двух ламп в Details, а света на уровне не видно. Открываю **Construction Script** — там с прошлого эксперимента остался **Set Relative Location**. Каждый раз, когда я менял цвет, скрипт снова сдвигал **Point Light** далеко от корпуса лампы.
+
+Если у вас пропал свет, проверьте **Visible**, яркость и положение **Point Light**. Затем пройдите по белому проводу в **Construction Script** и посмотрите, какие свойства меняет скрипт.
+
+Свет есть, а цвет остался прежним? Проверьте **Target** и провод от **LightColor** к **New Light Color**. Флажок **Instance Editable** позволяет выбрать цвет в Details у каждой лампы. Применяет этот цвет узел **Set Light Color**.
 :::
 
 Полный список типов не разбираем. Числа, строки, bool, массивы и остальные инструменты будут появляться вместе с задачами.
@@ -441,39 +457,45 @@ Construction Script настраивает объект при его конст
 
 ## Включаем свет при входе в зону
 
-Этот участок пока оставляем наброском для дальнейшего разбора.
+У лампы уже есть **Point Light** и **Box Collision**. Проверим, что персонаж может пройти сквозь зону, и свяжем вход и выход со светом.
+
+### Настраиваем зону пересечения
+
+В **Components** выделите **Box Collision** и откройте **Details → Collision**. Включите **Generate Overlap Events**. Выберите **Collision Presets → Custom…** и задайте **Collision Enabled → Query Only (No Physics Collision)**, оставив **Object Type → WorldDynamic**. В списке **Object Responses** выставьте для **Pawn** значение **Overlap**, а для остальных каналов — **Ignore**. У капсулы персонажа тоже должен быть включён **Generate Overlap Events**. Если добавили корпус лампы, для этого упражнения отключите у него коллизию, чтобы пересечение приходило от зоны.
 
 ### Меняем параметры компонента из графа
 
-Перетаскиваем **Point Light** из панели **Components** в **Event Graph** и получаем ссылку на компонент нашей лампы. Через неё можно менять его параметры во время игры: например, вызывать **Set Visibility**, а также задавать цвет и яркость.
+Перетащите **Point Light** из **Components** в **Event Graph**. Потяните провод из синего выхода и добавьте **Set Visibility**. Повторите это ещё раз. Проверьте, что у обоих узлов **Target** подключён к одному и тому же **Point Light**.
 
 ### Используем события, унаследованные от Actor
 
-Мы создали BP_TriggerLamp на основе **Actor**, поэтому нам уже доступно много его встроенных функций и событий. Связываем готовые события пересечения с нашим поведением:
+Мы создали **BP_TriggerLamp** на основе **Actor**, поэтому события начала и конца пересечения уже доступны. Соберём две цепочки в **Event Graph**.
 
-- От **Event ActorBeginOverlap** вызываем **Set Visibility** у Point Light с **New Visibility: true** — включаем свет при входе.
-- Добавляем через поиск по правому клику в графе **Event ActorEndOverlap** и вызываем **Set Visibility** с **New Visibility: false** — выключаем свет при выходе.
-- Ссылку на Point Light подключаем к **Target**, а событие и действие связываем белым проводом выполнения.
+1. Найдите **Event ActorBeginOverlap** в графе. Если его там нет, добавьте через поиск по правому клику. Так же добавьте **Event ActorEndOverlap**.
+2. Белыми проводами соедините каждое событие со своим узлом **Set Visibility**. Сверьте галочки **New Visibility** с таблицей.
 
-Начальное состояние уже задали снятой галочкой **Visible**. Box Collision настраиваем на overlap с Pawn, без блокирования прохода; **Generate Overlap Events** должны быть включены у зоны и капсулы персонажа. Пока проверяем на одном управляемом персонаже. Если событие не приходит, временно добавляем **Print String**.
+| Событие | Действие у Point Light |
+| --- | --- |
+| **Event ActorBeginOverlap** | → **Set Visibility** с галочкой **New Visibility** (`true`) |
+| **Event ActorEndOverlap** | → **Set Visibility** без галочки **New Visibility** (`false`) |
+
+Перед запуском проверьте, что у **Point Light** в **Details → Rendering** снята галочка **Visible**. Первый вход включит свет, выход выключит его. Эту схему проверяем с одним управляемым персонажем.
 
 ### Проверяем лампу персонажем на уровне
 
-Нажимаем **Compile**, сохраняем изменения и открываем **TestLevel**. Если экземпляр лампы ещё не размещён, перетаскиваем **BP_TriggerLamp** из Content Browser в мир; если он уже есть на карте, проверяем его. Размещаем лампу так, чтобы персонаж мог подойти к зоне.
+Нажмите **Compile** и **Save All**. На **TestLevel** поставьте два экземпляра **BP_TriggerLamp** с разными **LightColor**, например красным и синим. Расставьте их так, чтобы зоны не пересекались, а цвет света был хорошо виден на стене или полу.
 
-Запускаем **Play**, передаём управление игровому окну и нашим персонажем входим в Box Collision, затем выходим и повторяем вход. Свет должен включаться внутри зоны и выключаться снаружи. Завершаем проверку через **Stop**; если результат отличается, возвращаемся к настройкам пересечения и графу.
+1. Запустите **Play** за пределами обеих зон. Обе лампы выключены.
+2. Войдите в зону первой лампы, выйдите и зайдите снова. Персонаж свободно проходит сквозь зону. Каждый раз при входе первая лампа загорается, а при выходе гаснет. Вторая всё это время выключена.
+3. Выйдите из первой зоны и пройдите через вторую. Теперь загорается только вторая лампа. Сверьте её цвет с тем, который выбрали в Details. Нажмите **Stop**.
+
+:::tip Событие не приходит или свет не меняется?
+Временно вставьте **Print String** в белую цепочку перед каждым **Set Visibility** и подпишите сообщения «Вход» и «Выход». Если сообщений нет, проверьте размер и положение Box, реакцию на **Pawn** и **Generate Overlap Events**. Если сообщения есть, проверьте **Target** и **New Visibility** у обоих узлов. После проверки уберите **Print String** и восстановите белые соединения.
+:::
 
 ## Самостоятельная проверка
 
-Самостоятельно измените цвет и яркость второй лампы, размер её зоны и проверьте результат:
-
-- До входа в зону свет выключен, внутри включён, после выхода снова выключен.
-- Повторный вход работает так же, как первый.
-- Зона не мешает проходить.
-- Два экземпляра используют свои настройки цвета и яркости.
-- Изменение параметров одного экземпляра не требует копирования графа или создания ещё одного класса.
-
-В конце покажите, где находится событие, где компонент и откуда берётся цвет. Объясните, чем экземпляр отличается от Blueprint-класса.
+Измените цвет и яркость второй лампы и снова пройдите через обе зоны. Сохранила ли первая лампа свои настройки? Покажите в графе, какое событие включает свет, куда подключён компонент и откуда берётся цвет. Как двум лампам удаётся светить по-разному, если у них один Blueprint?
 
 ## Домашнее задание
 
@@ -484,6 +506,8 @@ Construction Script настраивает объект при его конст
 Критерии готовности: видимый результат, рабочие вход и выход, повторный вход и независимые настройки экземпляров. На следующей встрече откроем проект и разберём логику. Короткое видео результата можно записать по желанию.
 
 Подсказка: сначала добейтесь реакции одного компонента на события зоны, затем замените постоянные значения параметрами. Для проверки события используйте Print String.
+
+Свои функции и события соберём на [следующем занятии про отскоки шара и разрушаемые кубы](/academy/unreal-for-programmers/02-alarm-lights).
 
 ## Материалы для справки
 
@@ -501,6 +525,7 @@ Construction Script настраивает объект при его конст
 - [Ссылки на ассеты — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/referencing-assets-in-unreal-engine?lang=en-US) — как ссылки связаны с загрузкой ресурсов.
 - [Blueprint Class — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?lang=en-US) — класс, родитель, экземпляры на уровне и упрощённый режим Data-Only Blueprint.
 - [Интерфейс редактора Blueprint — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine?lang=en-US) — Components, My Blueprint, графы и Details.
+- [Узлы и провода Blueprint — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/nodes-in-unreal-engine) — входы и выходы, выполнение, данные и поиск от пина.
 - [Панель инструментов Blueprint — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine) — Compile, статусы компиляции и Class Defaults.
 - [Save on Compile — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-shortcuts-and-tips-unreal-engine) — сохранение при успешной компиляции; раздел Compile Settings показан на примере Animation Blueprint.
 - [Объекты Unreal — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/objects-in-unreal-engine) — UObject, возможности объектной системы и сборка мусора.
@@ -509,6 +534,7 @@ Construction Script настраивает объект при его конст
 - [Панель Components — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?lang=en-US) — добавление компонентов, иерархия, изменение трансформации во Viewport и Details.
 - [Point Lights — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/point-lights-in-unreal-engine?lang=en-US) — параметры точечного света и управление его видимостью.
 - [События Blueprint — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/events-in-unreal-engine?lang=en-US) — Actor Begin Overlap, Actor End Overlap и условия их вызова.
+- [Настройки коллизий — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine) — Query Only и ответы на каналы объектов.
 - [Fab в Unreal Engine — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/fab-window-in-unreal-engine) — добавление контента из редактора.
 
 - [Открытие редакторов ассетов — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/API/Editor/UnrealEd/EAssetEditorOpenLocation) — варианты закрепления вкладок, включая LastDockedWindowOrMainWindow.
