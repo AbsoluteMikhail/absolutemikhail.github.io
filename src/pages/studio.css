@@ -78,6 +78,54 @@
 .studio-collage-art { display: block; width: 100%; height: auto; }
 .studio-character-sticker { position: absolute; right: 4%; bottom: 5%; padding: .04em .45em .15em; background: var(--studio-lime); font-family: 'Studio Hand', cursive; font-size: clamp(25px, 3vw, 43px); font-weight: 700; line-height: 1.05; text-align: center; white-space: nowrap; transform: rotate(-7deg); box-shadow: 1px 3px 1px #17171526; clip-path: polygon(0 4%, 99% 0, 100% 94%, 2% 100%); }
 .studio-character-sticker small { font-size: .64em; }
+.studio-music {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  width: min(100%, max(248px, 10.65em));
+  font-size: clamp(25px, 3vw, 43px);
+  pointer-events: auto;
+}
+.studio-music .studio-character-sticker {
+  position: relative;
+  inset: auto;
+  padding: .14em .4em .28em;
+}
+.studio-spotify {
+  position: absolute;
+  bottom: calc(100% + 7% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(280px, 100%);
+  min-height: 80px;
+  border-radius: 12px;
+  background: var(--studio-ink);
+}
+.studio-spotify > button { position: absolute; bottom: 100%; right: 0; margin-bottom: 4px; background: var(--studio-ink); color: var(--studio-lime); }
+.studio-spotify > button:hover { color: var(--studio-pink); }
+.studio-spotify iframe { display: block; border-radius: 12px; }
+@media (min-width: 601px) {
+  .studio-spotify { left: auto; right: 0; transform: none; }
+}
+.studio-album-link { display: inline-flex; align-items: center; gap: .12em; }
+.studio-album-link svg { width: .55em; height: .55em; }
+.studio-album-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.studio-player {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: .18em;
+  border-top: 2px solid currentColor;
+  padding-top: 4px;
+  font: 750 clamp(14px, 1.26vw, 18px)/1.12 'Inter', Arial, sans-serif;
+  letter-spacing: -.035em;
+  white-space: normal;
+}
+.studio-player button { flex: none; width: 44px; height: 44px; color: var(--studio-ink); background: transparent; }
+.studio-player button:first-child { color: var(--studio-lime); background: var(--studio-ink); }
+.studio-player button:hover { background: var(--studio-pink); color: var(--studio-ink); }
+.studio-player-title { flex: 1; text-wrap: balance; }
+.studio-character-sticker :focus-visible { outline-offset: 1px; outline-color: var(--studio-ink); }
 .studio-projects { padding-block: 32px 54px; }
 .studio-kicker { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.15; letter-spacing: -.04em; font-weight: 850; margin-bottom: 14px; }
 .studio-page .studio-heading { font-family: 'Studio Display', Impact, sans-serif; font-weight: 900; font-size: clamp(42px, 6.1vw, 88px); line-height: 1; letter-spacing: -.045em; }

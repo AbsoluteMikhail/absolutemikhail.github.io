@@ -1,6 +1,7 @@
 import { profileExperience } from "@/content/proof";
 
 const malenaAlbum = { ru: "Рождённая помнить", en: "Born to Remember" };
+export const malenaAlbumUrl = "https://band.link/malenanoctis";
 
 export const studioCopy = {
   ru: {
@@ -9,10 +10,11 @@ export const studioCopy = {
     description: "И другие штуки,", descriptionEnd: "которых нам самим не хватает.", viewProjects: "Смотреть проекты",
     socialLinks: "Соцсети и сообщества",
     independent: ["НЕЗАВИСИМАЯ", "СТУДИЯ"], collageAlt: "Малена с обложки «Рождённая помнить» в коллаже из рваной бумаги",
-    characterSticker: malenaAlbum.ru, releaseNote: "скоро", projectsKicker: "01 / ПРОЕКТЫ", projectsTitle: "Что мы натворили",
+    characterSticker: malenaAlbum.ru, projectsKicker: "01 / ПРОЕКТЫ", projectsTitle: "Что мы натворили",
+    player: { play: "Воспроизвести", pause: "Пауза", next: "Следующий трек", album: "Слушать альбом на BandLink", error: "Spotify недоступен. Открыть BandLink", close: "Закрыть плеер", loading: "Загрузка" },
     openMalena: "Открыть карточку Малены", malenaCategory: "TELEGRAM-БОТ",
     malenaDescription: "Малена живёт в нашем Telegram-чате и помогает нам готовить и выпускать посты. С ней можно поболтать. Она рисует и поёт.",
-    malenaAlbumNote: `Скоро выйдет её первый альбом «${malenaAlbum.ru}».`,
+    malenaAlbumNote: `«${malenaAlbum.ru}» — её первый альбом под именем MALENA NOCTIS.`,
     gameTypes: ["Дуэли с отстрелом конечностей", "PSX-стайл хоррор"], cover: "Обложка игры",
     malena: "Малена", malenaType: "ИИ с характером", malenaAlt: "Малена играет на скрипке на фоне Земли с орбиты",
     moreGames: "Больше игр в Steam", manifestoKicker: "02 / МАНИФЕСТ", manifesto: ["СВОБОДА ДЕЛАТЬ", "ПО-СВОЕМУ."],
@@ -38,10 +40,11 @@ export const studioCopy = {
     description: "And other things", descriptionEnd: "we wish existed.", viewProjects: "Explore our projects",
     socialLinks: "Social channels and communities",
     independent: ["INDEPENDENT", "STUDIO"], collageAlt: "Malena from the Born to Remember cover in a torn-paper collage",
-    characterSticker: malenaAlbum.en, releaseNote: "coming soon", projectsKicker: "01 / PROJECTS", projectsTitle: "What we’ve been up to",
+    characterSticker: malenaAlbum.en, projectsKicker: "01 / PROJECTS", projectsTitle: "What we’ve been up to",
+    player: { play: "Play", pause: "Pause", next: "Next track", album: "Listen to the album on BandLink", error: "Spotify unavailable. Open BandLink", close: "Close player", loading: "Loading" },
     openMalena: "Meet Malena and explore her gallery", malenaCategory: "TELEGRAM BOT",
     malenaDescription: "Malena lives in our Telegram chat and helps us write and publish posts. You can chat with her. She draws and sings, too.",
-    malenaAlbumNote: `Her first album, ${malenaAlbum.en}, is coming soon.`,
+    malenaAlbumNote: `${malenaAlbum.en} is her first album as MALENA NOCTIS.`,
     gameTypes: ["Duels with limb dismemberment", "PSX-style horror"], cover: "Game cover:",
     malena: "Malena", malenaType: "AI with attitude", malenaAlt: "Malena playing the violin with Earth visible from orbit behind her",
     moreGames: "More games on Steam", manifestoKicker: "02 / MANIFESTO", manifesto: ["THE FREEDOM TO", "DO IT OUR WAY."],

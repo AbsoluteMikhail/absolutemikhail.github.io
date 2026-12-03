@@ -32,7 +32,8 @@ describe("readable server rendering", () => {
     expect(doc.querySelector('.studio-snippet-collage .studio-collage-art')?.getAttribute("src")).toContain("hero-collage.webp");
     const sticker = doc.querySelector(".studio-character-sticker");
     expect(sticker?.firstChild?.textContent).toBe(language === "ru" ? "Рождённая помнить" : "Born to Remember");
-    expect(sticker?.querySelector("small")?.textContent).toBe(language === "ru" ? "скоро" : "coming soon");
+    expect(sticker?.querySelector("small")?.textContent).toBe("MALENA NOCTIS");
+    expect(sticker?.querySelector("button")).toBeNull();
     expect(doc.querySelector('#og-snippet-container')?.getAttribute("lang")).toBe(language);
   });
   it("renders the Academy preview without replacing the personal preview", async () => {

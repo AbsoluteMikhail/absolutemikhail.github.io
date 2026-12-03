@@ -4,6 +4,7 @@ import { ContactMessenger } from "@/components/ContactMessenger";
 import { Button, buttonStyles } from "@/components/ui/button";
 import StudioGameCard from "@/components/StudioGameCard";
 import StudioMalenaCard from "@/components/StudioMalenaCard";
+import MalenaPlayer from "@/components/MalenaPlayer";
 import StudioPortrait from "@/components/StudioPortrait";
 import { SectionTitle } from "@/components/ui/section-title";
 import { projects } from "@/constants/projects";
@@ -61,7 +62,9 @@ const Index = () => {
           </div>
           <div className="studio-hero-art">
             <p className="studio-eyebrow">{copy.independent[0]}<br />{copy.independent[1]}</p>
-            <StudioHeroCollage locale={locale} className="studio-collage" />
+            <StudioHeroCollage locale={locale} className="studio-collage">
+              <MalenaPlayer locale={locale} />
+            </StudioHeroCollage>
           </div>
         </section>
 

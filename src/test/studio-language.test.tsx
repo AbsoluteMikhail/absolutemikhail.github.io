@@ -13,6 +13,23 @@ describe("studio languages", () => {
     Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value() { this.removeAttribute("open"); } });
   });
   afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+  it("loads Spotify on demand, offers BandLink on failure and wraps the album", async () => {
+    const { container } = render(<MemoryRouter><Index /></MemoryRouter>);
+    const music = within(container.querySelector<HTMLElement>(".studio-music")!);
+    expect(music.getByRole("link")).toHaveAttribute("href", "https://band.link/malenanoctis");
+    expect(music.getByText("Проклятая арена")).toBeVisible();
+    const spotify = () => document.querySelector('script[src*="open.spotify.com"]');
+    expect(spotify()).toBeNull();
+    const next = music.getByRole("button", { name: "Следующий трек" });
+    fireEvent.click(next);
+    expect(music.getByText("Не трогай мой клинок")).toBeVisible();
+    for (let n = 0; n < 12; n++) fireEvent.click(next);
+    expect(music.getByText("Проклятая арена")).toBeVisible();
+    fireEvent.error(spotify()!);
+    expect(await music.findByRole("link", { name: /Spotify недоступен/ })).toHaveAttribute("href", "https://band.link/malenanoctis");
+    expect(spotify()).toBeNull();
+  });
+
   it("switches both ways while preserving the current section and query", () => {
     render(<MemoryRouter initialEntries={["/?ref=studio#projects"]}><Index /></MemoryRouter>);
     const english = screen.getAllByRole("link", { name: "English" });

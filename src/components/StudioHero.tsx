@@ -41,15 +41,12 @@ export function StudioSocials({ locale }: { locale: StudioLocale }) {
   );
 }
 
-export function StudioHeroCollage({ locale, className }: { locale: StudioLocale; className: string }) {
+export function StudioHeroCollage({ locale, className, children }: { locale: StudioLocale; className: string; children?: React.ReactNode }) {
   const copy = studioCopy[locale];
   return (
     <div className={className}>
       <img className="studio-collage-art" src={heroCollage} width="1088" height="1440" alt={copy.collageAlt} {...{ fetchpriority: "high" }} />
-      <span className="studio-character-sticker">
-        {copy.characterSticker}<br />
-        <small>{copy.releaseNote}</small>
-      </span>
+      {children ?? <div className="studio-character-sticker">{copy.characterSticker}<br /><small>MALENA NOCTIS</small></div>}
     </div>
   );
 }
