@@ -36,6 +36,36 @@ describe("Academy Markdown extensions", () => {
     expect(screen.getByText("Нарисуй мастерскую.")).toBeInTheDocument();
   });
 
+  it("keeps headings and nested callouts in a collapsible chapter", () => {
+    const content = [
+      "## Практика",
+      "::::details Дополнительная глава",
+      ":::note Подсказка",
+      "Сохраните проект.",
+      ":::",
+      "### Практика",
+      "```md",
+      "::::",
+      "## Пример",
+      "```",
+      "[К разделу](#практика-2)",
+      "::::",
+      "## Практика",
+    ].join("\n");
+    renderMarkdown(content);
+    const details = screen.getByText("Дополнительная глава").closest("details")!;
+    expect(details).not.toHaveAttribute("open");
+    expect(details.querySelector(".academy-callout")).toHaveTextContent("Сохраните проект.");
+    expect(details.querySelector("code")).toHaveTextContent("::::");
+    expect(details.querySelector("div")).not.toHaveClass("overflow-y-auto");
+    const ids = getHeadings(content).map((heading) => heading.id);
+    expect(ids).toEqual(["практика", "практика-2", "практика-3"]);
+    expect(ids.map((id) => details.contains(document.getElementById(id)))).toEqual([false, true, false]);
+    details.open = true;
+    fireEvent.click(screen.getByRole("link", { name: "К разделу" }));
+    expect(details).toHaveAttribute("open");
+  });
+
   it("renders a gallery with accessible image enlargement", async () => {
     renderMarkdown(":::gallery Образы\n![Портрет](/academy/ai-intro/portrait.webp)\n![Рисунок](/academy/ai-intro/art.webp)\n:::");
     expect(screen.getByRole("group", { name: "Образы" })).toBeInTheDocument();

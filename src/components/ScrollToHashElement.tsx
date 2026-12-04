@@ -45,6 +45,11 @@ const ScrollToHashElement = () => {
       const element = document.getElementById(id);
       if (!element) return;
       observer.disconnect();
+      let closedDetails = element.closest<HTMLDetailsElement>("details:not([open])");
+      while (closedDetails) {
+        closedDetails.open = true;
+        closedDetails = closedDetails.parentElement?.closest<HTMLDetailsElement>("details:not([open])") ?? null;
+      }
       element.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start",

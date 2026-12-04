@@ -20,6 +20,7 @@ type MarkdownBlock =
   | { type: "blockquote"; lines: string[] }
   | { type: "callout"; body: string[]; intent: string; title?: string }
   | { type: "code"; code: string; language: string }
+  | { type: "disclosure"; blocks: MarkdownBlock[]; title: string }
   | { type: "heading"; depth: number; id: string; text: string }
   | { type: "hr" }
   | { type: "image"; alt: string; src: string }
@@ -52,10 +53,9 @@ const isStructuralLine = (line: string) =>
   /^---+$/.test(line) ||
   /^!\[.*?\]\(.+?\)$/.test(line);
 
-const parseMarkdown = (content: string): MarkdownBlock[] => {
+const parseMarkdown = (content: string, headingIds = new Map<string, number>()): MarkdownBlock[] => {
   const lines = content.split(/\r?\n/);
   const blocks: MarkdownBlock[] = [];
-  const headingIds = new Map<string, number>();
   let index = 0;
 
   const getHeadingId = (baseId: string) => {
@@ -94,21 +94,27 @@ const parseMarkdown = (content: string): MarkdownBlock[] => {
       continue;
     }
 
-    const calloutMatch = trimmedLine.match(/^:::(\w+)\s*(.*)$/);
+    const calloutMatch = trimmedLine.match(/^(:{3,})(\w+)\s*(.*)$/);
     if (calloutMatch) {
+      const [, fence, intent, title] = calloutMatch;
       const body: string[] = [];
+      let inCode = false;
       index += 1;
 
-      while (index < lines.length && lines[index].trim() !== ":::") {
+      while (index < lines.length) {
+        const bodyLine = lines[index].trim();
+        if (!inCode && bodyLine === fence) break;
+        if (bodyLine.startsWith("```")) inCode = !inCode;
         body.push(lines[index]);
         index += 1;
       }
 
-      blocks.push({
-        body,
-        intent: calloutMatch[1],
-        title: calloutMatch[2],
-        type: "callout",
+      blocks.push(intent === "details" ? {
+        blocks: parseMarkdown(body.join("\n"), headingIds),
+        title: title || "Подробнее",
+        type: "disclosure",
+      } : {
+        body, intent, title, type: "callout",
       });
       index += 1;
       continue;
@@ -278,11 +284,8 @@ const calloutStyles: Record<string, { icon: React.ElementType; title: string; cl
   },
 };
 
-export const MarkdownContent = ({ className = "", content }: MarkdownContentProps) => {
-  const blocks = parseMarkdown(content);
-
-  return (
-    <div className={`academy-prose ${className}`}>
+const MarkdownBlocks = ({ blocks }: { blocks: MarkdownBlock[] }) => (
+    <>
       {blocks.map((block, index) => {
         if (block.type === "heading") {
           const HeadingTag = `h${Math.min(block.depth, 4)}` as keyof JSX.IntrinsicElements;
@@ -366,13 +369,13 @@ export const MarkdownContent = ({ className = "", content }: MarkdownContentProp
           );
         }
 
-        if (block.type === "callout") {
-          if (block.intent === "details") {
-            return <AcademyDisclosure key={index} label={block.title || "Подробнее"}>
-              <MarkdownContent content={block.body.join("\n")} />
-            </AcademyDisclosure>;
-          }
+        if (block.type === "disclosure") {
+          return <AcademyDisclosure key={index} label={block.title} variant="content">
+            <div className="academy-prose"><MarkdownBlocks blocks={block.blocks} /></div>
+          </AcademyDisclosure>;
+        }
 
+        if (block.type === "callout") {
           if (block.intent === "gallery") {
             const images = block.body.map((line) => line.trim().match(/^!\[(.*?)\]\((.+?)\)$/)).filter((match) => match !== null);
             return <div aria-label={block.title || "Галерея"} className={`academy-gallery my-8 grid items-start gap-4 sm:grid-cols-2 ${images.length > 2 ? "lg:grid-cols-3" : ""}`} key={index} role="group">
@@ -428,9 +431,12 @@ export const MarkdownContent = ({ className = "", content }: MarkdownContentProp
 
         return <hr key={index} />;
       })}
-    </div>
-  );
-};
+    </>
+);
+
+export const MarkdownContent = ({ className = "", content }: MarkdownContentProps) => (
+  <div className={`academy-prose ${className}`}><MarkdownBlocks blocks={parseMarkdown(content)} /></div>
+);
 
 export const TableOfContents = ({ headings, activeHeading }: { headings: AcademyHeading[]; activeHeading?: string }) => {
   const visibleHeadings = headings.filter((heading) => heading.depth > 1 && heading.depth <= 3);

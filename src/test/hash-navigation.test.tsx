@@ -45,6 +45,20 @@ describe("hash navigation", () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(calls);
   });
 
+  it("opens a collapsed chapter before scrolling to its subsection", async () => {
+    const { container } = render(<MemoryRouter initialEntries={["/academy/demo#git"]}>
+      <ScrollToHashElement />
+      <article data-academy-reading>
+        <details><summary>Дополнительно</summary>
+          <details><summary>Git</summary><h2 id="git">Подраздел</h2></details>
+        </details>
+      </article>
+    </MemoryRouter>);
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
+    expect(scrollIntoView.mock.instances[0]).toBe(screen.getByText("Подраздел"));
+    expect(container.querySelectorAll("details[open]")).toHaveLength(2);
+  });
+
   it("starts a new page at the top when returning from a lesson without an anchor", () => {
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     render(<MemoryRouter initialEntries={["/academy/lesson"]}>

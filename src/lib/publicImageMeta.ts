@@ -71,7 +71,52 @@ export const publicImageMeta: Record<string, { width: number; height: number; sr
     height: 720,
     srcSet: "/academy/ue-localization/cover-640.webp 640w, /academy/ue-localization/cover.webp 1280w",
   },
+  "/academy/unreal-for-programmers/cover-malena-blueprint.webp": {
+    width: 1600,
+    height: 900,
+    srcSet: "/academy/unreal-for-programmers/cover-malena-blueprint-640.webp 640w, /academy/unreal-for-programmers/cover-malena-blueprint.webp 1600w",
+  },
+  "/academy/unreal-for-programmers/editor-viewport-scalability.webp": {
+    width: 3840,
+    height: 2076,
+    srcSet: "/academy/unreal-for-programmers/editor-viewport-scalability-960.webp 960w, /academy/unreal-for-programmers/editor-viewport-scalability-1600.webp 1600w, /academy/unreal-for-programmers/editor-viewport-scalability.webp 3840w",
+  },
+  "/academy/unreal-for-programmers/editor-window-details.webp": {
+    width: 3840,
+    height: 2078,
+    srcSet: "/academy/unreal-for-programmers/editor-window-details-960.webp 960w, /academy/unreal-for-programmers/editor-window-details-1600.webp 1600w, /academy/unreal-for-programmers/editor-window-details.webp 3840w",
+  },
+  "/academy/unreal-for-programmers/lamp-blueprint-viewport.webp": {
+    width: 2328,
+    height: 1565,
+    srcSet: "/academy/unreal-for-programmers/lamp-blueprint-viewport-960.webp 960w, /academy/unreal-for-programmers/lamp-blueprint-viewport-1600.webp 1600w, /academy/unreal-for-programmers/lamp-blueprint-viewport.webp 2328w",
+  },
+  "/academy/unreal-for-programmers/lamp-component-overlap-events.webp": {
+    width: 3839,
+    height: 2076,
+    srcSet: "/academy/unreal-for-programmers/lamp-component-overlap-events-960.webp 960w, /academy/unreal-for-programmers/lamp-component-overlap-events-1600.webp 1600w, /academy/unreal-for-programmers/lamp-component-overlap-events.webp 3839w",
+  },
+  "/academy/unreal-for-programmers/lamp-instance-details.webp": {
+    width: 3839,
+    height: 2076,
+    srcSet: "/academy/unreal-for-programmers/lamp-instance-details-960.webp 960w, /academy/unreal-for-programmers/lamp-instance-details-1600.webp 1600w, /academy/unreal-for-programmers/lamp-instance-details.webp 3839w",
+  },
+  "/academy/unreal-for-programmers/lamp-overlap-preset.webp": { width: 770, height: 995 },
+  "/academy/unreal-for-programmers/lamp-play-blue.webp": { width: 1723, height: 1173 },
+  "/academy/unreal-for-programmers/lamp-play-red.webp": { width: 1503, height: 1166 },
+  "/academy/unreal-for-programmers/lamp-point-light-details.webp": {
+    width: 3838,
+    height: 2075,
+    srcSet: "/academy/unreal-for-programmers/lamp-point-light-details-960.webp 960w, /academy/unreal-for-programmers/lamp-point-light-details-1600.webp 1600w, /academy/unreal-for-programmers/lamp-point-light-details.webp 3838w",
+  },
+  "/academy/unreal-for-programmers/lamp-variable-details.webp": {
+    width: 3840,
+    height: 2076,
+    srcSet: "/academy/unreal-for-programmers/lamp-variable-details-960.webp 960w, /academy/unreal-for-programmers/lamp-variable-details-1600.webp 1600w, /academy/unreal-for-programmers/lamp-variable-details.webp 3840w",
+  },
   "/academy/unreal-for-programmers/point-light-visible-off.webp": { width: 906, height: 201 },
+  "/academy/unreal-for-programmers/trigger-lamp-construction-script.webp": { width: 1649, height: 963 },
+  "/academy/unreal-for-programmers/trigger-lamp-event-graph.webp": { width: 1958, height: 1489 },
   "/academy/unreal-for-programmers/attach-component.webp": { width: 928, height: 603 },
   "/academy/unreal-for-programmers/add-point-light.webp": { width: 1640, height: 1077 },
   "/academy/unreal-for-programmers/blueprint-interface.webp": {
@@ -173,6 +218,7 @@ export const publicImageMeta: Record<string, { width: number; height: number; sr
     srcSet: "/academy/unreal-for-programmers/sublime-merge-open-960.webp 960w, /academy/unreal-for-programmers/sublime-merge-open-1600.webp 1600w, /academy/unreal-for-programmers/sublime-merge-open.webp 3840w",
   },
   "/academy/unreal-for-programmers/templates-feature-packs.webp": { width: 1397, height: 1549 },
+  "/academy/unreal-for-programmers/minimal-blueprint-project.webp": { width: 490, height: 228 },
   "/academy/unreal-for-programmers/third-person-template.webp": {
     width: 2121,
     height: 1506,
