@@ -54,6 +54,7 @@ export const BUG_COVER_SELECTOR = [
   "article",
   "nav",
   ".analytics-banner",
+  ".pixel-bug-controls",
   "dialog",
 ].join(",");
 

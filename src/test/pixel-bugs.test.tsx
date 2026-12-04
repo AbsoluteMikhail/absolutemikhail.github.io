@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { act, fireEvent, render, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
@@ -114,6 +114,7 @@ afterEach(() => {
   window.IntersectionObserver = originalObserver;
   HTMLCanvasElement.prototype.getContext = originalGetContext;
   document.querySelectorAll(".pixel-bug-layer").forEach((node) => node.remove());
+  sessionStorage.clear();
   vi.restoreAllMocks();
   resetPrivacy();
 });
@@ -362,7 +363,7 @@ describe("pixel bug gate", () => {
     view.unmount();
   });
 
-  it("counts a kill once in StrictMode and hides the score together with disabled targets", async () => {
+  it("counts a kill once in StrictMode and keeps the score when toggling the game", async () => {
     let fine = true;
     const listeners = new Set<() => void>();
     vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
@@ -380,7 +381,7 @@ describe("pixel bug gate", () => {
     vi.spyOn(bugSim, "createBug").mockImplementation(() => ({ ...bug }));
     let nextFrame: FrameRequestCallback = () => {};
     vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => { nextFrame = callback; return 1; });
-    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    const cancelFrame = vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
     saveAnalyticsChoice("accepted");
     document.cookie = `${BUG_SCORE_COOKIE}=80; Path=/`;
     const view = render(<StrictMode><div id="games"><PixelBugGate /></div></StrictMode>);
@@ -398,6 +399,18 @@ describe("pixel bug gate", () => {
     });
     expect(document.querySelector(".pixel-bug-score")).toHaveTextContent("XP 0090");
     expect(readStoredBugScore()).toBe(90);
+    const toggle = screen.getByRole("switch", { name: "Мини-игра с монстриками" });
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    cancelFrame.mockClear();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    expect(cancelFrame).toHaveBeenCalled();
+    expect(document.querySelector(".pixel-bug-layer")).toBeNull();
+    expect(document.querySelector(".pixel-bug-score")).toHaveTextContent("XP 0090");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    expect(document.querySelector(".pixel-bug-layer")).not.toBeNull();
+    expect(document.querySelector(".pixel-bug-score")).toHaveTextContent("XP 0090");
     act(() => { fine = false; listeners.forEach((listener) => listener()); });
     expect(document.querySelector(".pixel-bug-layer")).toBeNull();
     expect(document.querySelector(".pixel-bug-score")).toBeNull();

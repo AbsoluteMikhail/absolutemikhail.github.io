@@ -11,7 +11,7 @@ tags: Unreal Engine, Blueprint, C++, ARPG
 topics: unreal-engine, cpp
 status: Живой сценарий
 order: 2
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 **Курс рассчитан на работу с ментором, но материалы можно изучать и самостоятельно.**
@@ -64,8 +64,8 @@ updated: 2026-12-03
 | --- | --- | ---: | --- |
 | 1 | [Первый Blueprint — лампа с настраиваемым светом](/academy/unreal-for-programmers/01-blueprint-lamp) | 120 | Actor, компоненты, overlap, Construction Script и настройки экземпляров. |
 | 2 | [Шар и разрушаемые кубы — столкновения, Flow Control и таймеры](/academy/unreal-for-programmers/02-alarm-lights) | 120 | Шар отскакивает от стен и разрушает кубы. Переопределим реакцию на удар в дочернем Blueprint и запустим новые шары по таймеру. |
-| 3 | [От симуляции к игре — Pawn, управление и Gameplay Framework](/academy/unreal-for-programmers/03-framework-input) | 120 | В GameMode выберем платформу в качестве Pawn. Через Enhanced Input настроим движение и запуск мяча. |
-| 4 | [Как персонаж взаимодействует с миром — дверь и алтарь](/academy/unreal-for-programmers/04-door-interaction) | 120 | Вернёмся к Third Person. С помощью Line Trace выберем дверь или алтарь и отправим команду взаимодействия через Blueprint Interface. |
+| 3 | [От симуляции к игре — Pawn, управление и Gameplay Framework](/academy/unreal-for-programmers/03-framework-input) | 120 | Настроим поле в редакторе и вид сверху, возьмём каретку под управление. Запустим один мяч и спишем жизнь при промахе. |
+| 4 | [Как персонаж взаимодействует с миром — дверь и алтарь](/academy/unreal-for-programmers/04-door-interaction) | 120 | Подведём итог партии в GameMode. На карте Third Person выберем дверь или алтарь через Line Trace и отправим команду через Blueprint Interface. |
 | 5 | [Здоровье, урон и смерть в Actor Component](/academy/unreal-for-programmers/05-health-damage) | 120 | Подключим один компонент здоровья к персонажу и мишени. Настроим урон так, чтобы смерть вызывалась один раз. |
 | 6 | [Первое заклинание — снаряд, SpawnActor и попадание](/academy/unreal-for-programmers/06-projectile-spawn) | 120 | Создадим снаряд из персонажа, передадим ему параметры и нанесём урон цели. При появлении снаряд не должен попадать в своего владельца. |
 | 7 | [Заклинания из данных — структуры, Enum и Data Assets](/academy/unreal-for-programmers/07-spell-data-assets) | 120 | Настроим два заклинания в отдельных Data Assets и запустим их через одну реализацию снаряда. |
@@ -86,7 +86,7 @@ updated: 2026-12-03
 | 22 | [Niagara для программиста — запуск и параметры эффекта](/academy/unreal-for-programmers/20-niagara-feedback) | 90 | Подключим готовый Niagara-эффект к попаданию и передадим ему цвет или размер из настроек заклинания. |
 | 23 | [Законченный цикл Blueprint и первая сборка](/academy/unreal-for-programmers/21-blueprint-build) | 120 | Пройдём арену от запуска до результата в отдельной сборке. Вы самостоятельно найдёте и исправите одну ошибку вне редактора. |
 | 24 | [Первый C++ в знакомом проекте](/academy/unreal-for-programmers/22-cpp-first-code) | 120 | Добавим первый нативный класс в наш проект и перенесём в C++ небольшую знакомую функцию из Blueprint. |
-| 25 | [Класс Unreal C++ — отражение и Blueprint-наследник](/academy/unreal-for-programmers/23-cpp-reflection) | 120 | Создадим C++ Actor с компонентом и Blueprint-наследником. Его экземпляры по-прежнему можно будет настраивать в редакторе. |
+| 25 | [Класс Unreal C++ — рефлексия и Blueprint-наследник](/academy/unreal-for-programmers/23-cpp-reflection) | 120 | Создадим C++ Actor с компонентом и Blueprint-наследником. Его экземпляры по-прежнему можно будет настраивать в редакторе. |
 | 26 | [Перенос здоровья — жизненный цикл и делегаты](/academy/unreal-for-programmers/24-cpp-health-events) | 120 | Перенесём Health Component в C++. Через события сохраним работу урона, смерти и HUD на Blueprint. |
 | 27 | [C++-данные — структуры, контейнеры и конфигурации](/academy/unreal-for-programmers/25-cpp-data-containers) | 120 | Опишем данные заклинания в C++, прочитаем прежние настройки и обработаем случаи, когда элемента или строки нет. |
 | 28 | [Ссылки, Garbage Collection и загрузка ресурсов](/academy/unreal-for-programmers/26-cpp-object-lifetime) | 120 | Сравним виды ссылок и исправим подготовленную ошибку, связанную со временем жизни объекта или ресурса. |

@@ -62,7 +62,7 @@ updated: 2026-10-13
 
 ## Материалы для справки
 
-- [Программирование на C++ в Unreal Engine — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine): классы, система отражения, контейнеры и gameplay-архитектура.
+- [Программирование на C++ в Unreal Engine — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine) — классы, система рефлексии, контейнеры и gameplay-архитектура.
 - [Data Assets — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/data-assets-in-unreal-engine): отделение данных от игровой логики.
 
 ## Авторство и материалы

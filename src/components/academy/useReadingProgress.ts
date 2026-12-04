@@ -30,7 +30,7 @@ export const useReadingProgress = (pageKey: string, headings: AcademyHeading[]) 
       for (const heading of headings) {
         if (heading.depth < 2 || heading.depth > 3) continue;
         const target = document.getElementById(heading.id);
-        if (target && target.getBoundingClientRect().top <= 128) activeHeading = heading.id;
+        if (target && !target.closest("details:not([open])") && target.getBoundingClientRect().top <= 128) activeHeading = heading.id;
       }
       setReading((previous) => previous.percent === percent && previous.activeHeading === activeHeading
         ? previous : { percent, activeHeading });

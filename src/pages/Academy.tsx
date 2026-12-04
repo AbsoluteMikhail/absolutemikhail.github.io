@@ -1,6 +1,6 @@
 import type React from "react";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -46,6 +46,7 @@ import { slugify } from "@/lib/academyMarkdown";
 import { trailingPath } from "@/constants/routeMetadata.js";
 import { publicImageSize } from "@/lib/publicImageMeta";
 import LegalLinks from "@/components/LegalLinks";
+import ScrollToTop from "@/components/ScrollToTop";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { getCourseProgress, useAcademyProgress } from "@/lib/academyProgress";
 import { ProgressLabel, SavedReadingProgress } from "@/components/academy/SavedReadingProgress";
@@ -410,7 +411,7 @@ const CoursePage = ({ course, content }: { course: AcademyCourse; content: Acade
         />
         <div className="mb-8 rounded-lg border border-border bg-card/30 p-5">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-primary">{course.format}</p>
-          <h1 id={slugify(course.title)} className="mb-4 scroll-mt-24 font-display text-4xl font-bold leading-tight md:text-5xl">{course.title}</h1>
+          <h1 id={slugify(course.title)} tabIndex={-1} className="mb-4 scroll-mt-24 font-display text-4xl font-bold leading-tight md:text-5xl">{course.title}</h1>
           <p className="text-lg leading-8 text-muted-foreground">{course.description}</p>
         </div>
 
@@ -538,7 +539,7 @@ const LessonPage = ({ course, lesson, content }: { course: AcademyCourse; lesson
               </span>
             ) : null}
           </div>
-          <h1 id={slugify(lesson.meta.title)} className="mb-4 scroll-mt-24 font-display text-4xl font-bold leading-tight md:text-5xl">{lesson.meta.title}</h1>
+          <h1 id={slugify(lesson.meta.title)} tabIndex={-1} className="mb-4 scroll-mt-24 font-display text-4xl font-bold leading-tight md:text-5xl">{lesson.meta.title}</h1>
           <p className="text-lg leading-8 text-muted-foreground">{lesson.meta.description}</p>
         </div>
 
@@ -599,24 +600,38 @@ const AcademyNotFound = () => (
 );
 
 const AcademyDocumentPage = ({ course, lesson }: { course: AcademyCourse; lesson?: AcademyLesson }) => {
-  const document = lesson || course;
-  const [content, setContent] = useState(() => academyContent.peek(document.path));
+  const material = lesson || course;
+  const { hash, pathname, search, state } = useLocation();
+  const navigate = useNavigate();
+  const [content, setContent] = useState(() => academyContent.peek(material.path));
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    academyContent.load(document.path).then(
+    academyContent.load(material.path).then(
       (loaded) => { if (active) setContent(loaded); },
       () => { if (active) setFailed(true); },
     );
     return () => { active = false; };
-  }, [document.path, attempt]);
+  }, [material.path, attempt]);
 
-  if (content) return lesson ? <LessonPage course={course} lesson={lesson} content={content} /> : <CoursePage course={course} content={content} />;
+  if (content) return (
+    <>
+      {lesson ? <LessonPage course={course} lesson={lesson} content={content} /> : <CoursePage course={course} content={content} />}
+      <ScrollToTop
+        className="academy-scroll-top bottom-4 right-4 z-30 bg-background p-3 hover:bg-secondary sm:bottom-6 sm:right-6"
+        label="Наверх"
+        onScrollToTop={() => {
+          document.getElementById(slugify(lesson?.meta.title ?? course.title))?.focus({ preventScroll: true });
+          if (hash) navigate({ pathname, search }, { replace: true, state });
+        }}
+      />
+    </>
+  );
   return <AcademyShell>
     <main className={cn(academyContainerClassName, "py-12")}>
-      <h1 className="mb-6 font-display text-2xl font-bold">{document.meta.title}</h1>
+      <h1 className="mb-6 font-display text-2xl font-bold">{material.meta.title}</h1>
       {failed ? <div role="alert">
         <p className="mb-5 text-muted-foreground">Не удалось загрузить материал. Попробуйте ещё раз.</p>
         <Button onClick={() => { setFailed(false); setAttempt((value) => value + 1); }}>Повторить загрузку</Button>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Button } from "@/components/ui/button";
 import { setBugCursorProbe } from "@/components/pixel-bugs/bugCursor";
 import {
   EMPTY_SCORE,
@@ -28,6 +29,9 @@ import {
   spriteImage,
 } from "@/components/pixel-bugs/bugSprites";
 import { useAnalyticsChoice } from "@/lib/privacyPreferences";
+import { cn } from "@/lib/utils";
+
+const BUGS_DISABLED_KEY = "gamepunk-bugs-disabled";
 
 type Particle = {
   x: number;
@@ -57,13 +61,30 @@ type World = {
 const overlaps = (box: Rect, cover: Rect) =>
   box.left < cover.right && box.right > cover.left && box.top < cover.bottom && box.bottom > cover.top;
 
+const isGameControl = (target: EventTarget | null) =>
+  target instanceof Element && target.closest(".pixel-bug-controls") !== null;
+
 const PixelBugField = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const worldRef = useRef<World>({ bugs: [], covers: [], frame: 0, time: 0 });
   const choice = useAnalyticsChoice();
   const [score, setScore] = useState<ScoreState>(EMPTY_SCORE);
   const [pops, setPops] = useState<XpPop[]>([]);
+  const [enabled, setEnabled] = useState(() => {
+    try { return window.sessionStorage.getItem(BUGS_DISABLED_KEY) !== "1"; }
+    catch { return true; }
+  });
   const onKillRef = useRef<(points: number, x: number, y: number) => void>(() => {});
+
+  const toggleBugs = () => {
+    const next = !enabled;
+    setEnabled(next);
+    if (!next) setPops([]);
+    try {
+      if (next) window.sessionStorage.removeItem(BUGS_DISABLED_KEY);
+      else window.sessionStorage.setItem(BUGS_DISABLED_KEY, "1");
+    } catch { /* The switch still works while the page is open. */ }
+  };
 
   onKillRef.current = (points, x, y) => {
     const id = performance.now();
@@ -77,6 +98,7 @@ const PixelBugField = () => {
   }, [choice, score]);
 
   useEffect(() => {
+    if (!enabled) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     let context: CanvasRenderingContext2D | null = null;
@@ -106,7 +128,7 @@ const PixelBugField = () => {
     let suppressTimer = 0;
 
     const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || isGameControl(event.target)) return;
       if (!shoot(event.clientX, event.clientY)) return;
       suppressClick = true;
       event.preventDefault();
@@ -128,6 +150,7 @@ const PixelBugField = () => {
       if (!suppressClick) return;
       suppressClick = false;
       window.clearTimeout(suppressTimer);
+      if (isGameControl(event.target)) return;
       event.preventDefault();
       event.stopPropagation();
     };
@@ -312,25 +335,46 @@ const PixelBugField = () => {
       window.removeEventListener("click", onClick, true);
       clearSpriteCache();
     };
-  }, []);
+  }, [enabled]);
 
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="pixel-bug-layer" aria-hidden="true">
-      <canvas ref={canvasRef} />
-      {pops.map((pop) => (
-        <span
-          key={pop.id}
-          className="pixel-bug-xp"
-          style={{ ["--xp-x" as string]: `${pop.x}px`, ["--xp-y" as string]: `${pop.y}px` }}
-          onAnimationEnd={() => setPops((items) => items.filter((item) => item.id !== pop.id))}
+    <>
+      {enabled && (
+        <div className="pixel-bug-layer" aria-hidden="true">
+          <canvas ref={canvasRef} />
+          {pops.map((pop) => (
+            <span
+              key={pop.id}
+              className="pixel-bug-xp"
+              style={{ ["--xp-x" as string]: `${pop.x}px`, ["--xp-y" as string]: `${pop.y}px` }}
+              onAnimationEnd={() => setPops((items) => items.filter((item) => item.id !== pop.id))}
+            >
+              {pop.text}
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="pixel-bug-controls">
+        {score.shown && <div className="pixel-bug-score">{formatBugScore(score.total)}</div>}
+        <Button
+          variant="outline"
+          size="none"
+          effect="none"
+          className="gap-2 bg-background/95 px-2.5 text-xs normal-case tracking-normal"
+          role="switch"
+          aria-checked={enabled}
+          aria-label="Мини-игра с монстриками"
+          onClick={toggleBugs}
         >
-          {pop.text}
-        </span>
-      ))}
-      {score.shown && <div className="pixel-bug-score">{formatBugScore(score.total)}</div>}
-    </div>,
+          <span aria-hidden="true" className={cn("flex h-4 w-7 rounded-full p-0.5", enabled ? "bg-primary/25" : "bg-muted")}>
+            <span className={cn("h-3 w-3 rounded-full transition-transform motion-reduce:transition-none", enabled ? "translate-x-3 bg-primary" : "bg-muted-foreground")} />
+          </span>
+          Монстрики
+        </Button>
+      </div>
+    </>,
     document.body,
   );
 };

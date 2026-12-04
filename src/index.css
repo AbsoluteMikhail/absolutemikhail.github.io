@@ -886,7 +886,7 @@ html.snippet-capture .custom-cursor {
 }
 .skip-link:focus { transform: none; }
 
-/* Decorative homepage bugs. The layer never takes part in layout. */
+/* Decorative portfolio bugs. The layer never takes part in layout. */
 .pixel-bug-layer {
   position: fixed;
   inset: 0;
@@ -926,11 +926,26 @@ html.snippet-capture .custom-cursor {
   animation: pixel-bug-xp 720ms ease-out forwards;
 }
 
-.pixel-bug-score {
-  position: absolute;
+.pixel-bug-controls {
+  position: fixed;
   right: 2rem;
   bottom: 6.25rem;
-  z-index: 2;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+html:not(.analytics-decided):has(.analytics-banner) :is(.academy-scroll-top, .pixel-bug-controls) {
+  bottom: 12rem;
+}
+
+.modal-open .pixel-bug-controls {
+  visibility: hidden;
+}
+
+.pixel-bug-score {
   padding: 0.45rem 0.7rem 0.4rem;
   border: 1px solid hsl(var(--primary) / 0.35);
   border-radius: 0.85rem;

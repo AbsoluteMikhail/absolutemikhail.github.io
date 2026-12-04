@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Link, MemoryRouter } from "react-router-dom";
+import { Link, MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AcademyContent } from "@/lib/academyContent";
+import { ACADEMY_PROGRESS_KEY } from "@/lib/academyProgress";
 import Academy from "@/pages/Academy";
 
 const content = vi.hoisted(() => ({
@@ -18,9 +19,43 @@ beforeEach(() => {
   content.load.mockReset();
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  localStorage.removeItem(ACADEMY_PROGRESS_KEY);
+});
 
 describe("asynchronous Academy reader", () => {
+  it("goes to the top without changing the saved reading progress or leaving the lesson", async () => {
+    const saved = JSON.stringify({ [firstPath]: { percent: 62, heading: "practice", savedAt: Date.now() } });
+    localStorage.setItem(ACADEMY_PROGRESS_KEY, saved);
+    let scroll = 1200;
+    vi.spyOn(window, "scrollY", "get").mockImplementation(() => scroll);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => ({
+      x: 0, y: -scroll, top: -scroll, bottom: 3000 - scroll, left: 0, right: 760,
+      width: 760, height: 3000, toJSON: () => ({}),
+    }));
+    content.load.mockResolvedValue({ body: "## Практика {#practice}", headings: [{ id: "practice", text: "Практика", depth: 2 }] });
+    const Location = () => {
+      const { pathname, search, hash } = useLocation();
+      return <span data-testid="location">{pathname + search + hash}</span>;
+    };
+    render(<MemoryRouter initialEntries={[`${firstPath}?source=course#practice`]}><Location /><Academy /></MemoryRouter>);
+    const top = await screen.findByRole("button", { name: "Наверх" });
+    vi.mocked(window.scrollTo).mockImplementation(() => {
+      scroll = 0;
+      window.dispatchEvent(new Event("scroll"));
+    });
+    fireEvent.click(top);
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "smooth" });
+    expect(screen.getByTestId("location")).toHaveTextContent(`${firstPath}?source=course`);
+    expect(screen.getByTestId("location")).not.toHaveTextContent("#practice");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+    expect(localStorage.getItem(ACADEMY_PROGRESS_KEY)).toBe(saved);
+    screen.getAllByRole("progressbar", { name: "Прочитано на странице" }).forEach((bar) => expect(bar).toHaveAttribute("aria-valuenow", "62"));
+    const resumeLinks = await screen.findAllByRole("link", { name: "Продолжить с сохранённого раздела · 62%" });
+    expect(resumeLinks[0]).toHaveAttribute("href", `${firstPath}/#practice`);
+  });
+
   it("does not advertise a video from a planned video number alone", async () => {
     content.load.mockResolvedValue({ body: "Программа занятия", headings: [] });
     render(<MemoryRouter initialEntries={[firstPath]}><Academy /></MemoryRouter>);

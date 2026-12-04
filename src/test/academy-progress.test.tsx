@@ -44,13 +44,18 @@ describe("Academy reading position", () => {
     vi.spyOn(window, "innerHeight", "get").mockReturnValue(1000);
     vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => { pending = callback; return 1; });
     const cancel = vi.spyOn(window, "cancelAnimationFrame");
-    const { container } = render(<article data-academy-reading><h2 id="intro">Введение</h2><h2 id="practice">Практика</h2></article>);
+    const { container } = render(<article data-academy-reading>
+      <h2 id="intro">Введение</h2><h2 id="practice">Практика</h2>
+      <details><summary>Дополнительно</summary><h3 id="bonus">Заметка</h3></details>
+    </article>);
     const article = container.querySelector("article")!;
     const rect = (top: number, bottom: number) => ({ top, bottom, height: bottom - top, left: 0, right: 760, width: 760, x: 0, y: top, toJSON: () => ({}) });
     vi.spyOn(article, "getBoundingClientRect").mockImplementation(() => rect(100 - scroll, height + 100 - scroll));
     vi.spyOn(container.querySelector("#intro")!, "getBoundingClientRect").mockImplementation(() => rect(200 - scroll, 230 - scroll));
     vi.spyOn(container.querySelector("#practice")!, "getBoundingClientRect").mockImplementation(() => rect(1400 - scroll, 1430 - scroll));
-    const headings = [{ id: "intro", text: "Введение", depth: 2 }, { id: "practice", text: "Практика", depth: 2 }];
+    const bonus = container.querySelector("details")!;
+    vi.spyOn(container.querySelector("#bonus")!, "getBoundingClientRect").mockImplementation(() => bonus.open ? rect(1500 - scroll, 1530 - scroll) : rect(0, 0));
+    const headings = [{ id: "intro", text: "Введение", depth: 2 }, { id: "practice", text: "Практика", depth: 2 }, { id: "bonus", text: "Заметка", depth: 3 }];
     const { result, rerender, unmount } = renderHook(({ page }) => useReadingProgress(page, headings), { initialProps: { page: "first" } });
     const update = (position: number, event = "scroll") => act(() => {
       scroll = position;
@@ -62,6 +67,10 @@ describe("Academy reading position", () => {
     expect(result.current).toEqual({ percent: 50, activeHeading: "intro" });
     update(1500);
     expect(result.current.activeHeading).toBe("practice");
+    bonus.open = true;
+    update(1500);
+    expect(result.current.activeHeading).toBe("bonus");
+    bonus.open = false;
     update(2200);
     expect(result.current.percent).toBe(100);
     height = 4000;

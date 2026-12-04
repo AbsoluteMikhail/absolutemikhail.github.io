@@ -1,9 +1,16 @@
 import { motionInitial } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 
-const ScrollToTop = () => {
+type ScrollToTopProps = {
+  className?: string;
+  label?: string;
+  onScrollToTop?: () => void;
+};
+
+const ScrollToTop = ({ className, label = "Scroll to top", onScrollToTop }: ScrollToTopProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -23,18 +30,18 @@ const ScrollToTop = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Показываем кнопку, если прокрутили ниже hero-блока (около 100vh)
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > window.innerHeight * 0.5) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > window.innerHeight * 0.5);
     };
 
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    toggleVisibility();
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
+    window.addEventListener("resize", toggleVisibility);
+    return () => {
+      window.removeEventListener("scroll", toggleVisibility);
+      window.removeEventListener("resize", toggleVisibility);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -43,8 +50,9 @@ const ScrollToTop = () => {
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
     
-    // Очистка хеша без перезагрузки
-    if (window.location.hash) {
+    if (onScrollToTop) {
+      onScrollToTop();
+    } else if (window.location.hash) {
       window.history.pushState(
         "",
         document.title,
@@ -62,11 +70,13 @@ const ScrollToTop = () => {
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           whileHover={{ scale: 1.1, y: -5 }}
           whileTap={{ scale: 0.9 }}
+          type="button"
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-4 rounded-2xl bg-primary/10 border border-primary/20 text-primary backdrop-blur-md shadow-2xl shadow-primary/20 transition-all hover:bg-primary/20 hover:border-primary/40 group"
-          aria-label="Scroll to top"
+          className={cn("fixed bottom-8 right-8 z-50 p-4 rounded-2xl bg-primary/10 border border-primary/20 text-primary backdrop-blur-md shadow-2xl shadow-primary/20 transition-all hover:bg-primary/20 hover:border-primary/40 group", className)}
+          aria-label={label}
+          title={label}
         >
-          <ChevronUp className="w-6 h-6 transition-transform group-hover:-translate-y-0.5" />
+          <ChevronUp aria-hidden="true" className="w-6 h-6 transition-transform group-hover:-translate-y-0.5" />
           <div className="absolute inset-0 rounded-2xl bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
         </motion.button>
       )}

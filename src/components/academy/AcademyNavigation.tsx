@@ -112,14 +112,14 @@ export const AcademyNavigation = (props: AcademyNavigationProps) => {
       <AcademyDisclosure key={`${props.course.slug}-${props.activeLessonSlug ?? "overview"}`} label="Содержание и разделы">
         <CourseNavigation {...props} activeHeading={reading.activeHeading} />
       </AcademyDisclosure>
-      <ReadingProgress percent={reading.percent} mobile />
+      <ReadingProgress percent={saved?.percent ?? 0} mobile />
       {resume}
     </div>
     <div className="hidden lg:flex lg:min-h-0 lg:flex-col">
       <div className="shrink-0">
         <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-primary">{props.course.format}</p>
         {props.course.lessons.length > 0 && <Link data-cursor="read" className="mb-5 block px-3 font-display text-base font-bold leading-6 hover:text-primary" to={trailingPath(`/academy/${props.course.slug}`)}>{props.course.title}</Link>}
-        <ReadingProgress percent={reading.percent} />
+        <ReadingProgress percent={saved?.percent ?? 0} />
         {resume}
       </div>
       <div className="min-h-0 overflow-y-auto overscroll-contain">
