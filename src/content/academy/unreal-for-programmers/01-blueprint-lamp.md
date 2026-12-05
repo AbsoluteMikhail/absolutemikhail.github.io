@@ -506,6 +506,20 @@ Construction Script задаёт цвет и начальную видимост
 
 ![Раздел Collision с включённым Generate Overlap Events и выделенным списком Collision Presets. Выбран пресет OverlapAllDynamic](/academy/unreal-for-programmers/lamp-overlap-preset.webp)
 
+Unreal учитывает настройки обоих компонентов. Зона смотрит, как ей отвечать на тип капсулы (**Pawn**), а капсула — как отвечать на тип зоны (**WorldDynamic**). В ячейке таблицы показан итоговый ответ для пары.
+
+| Зона ↓ / капсула → | Ignore | Overlap | Block |
+|---|---|---|---|
+| **Ignore** | Ignore | Ignore | Ignore |
+| **Overlap** | Ignore | Overlap | Overlap |
+| **Block** | Ignore | Overlap | Block |
+
+- **Ignore** с любой стороны — компоненты проходят друг сквозь друга, событий пересечения нет.
+- **Overlap** с **Overlap** или **Block** — компоненты тоже проходят друг сквозь друга. События входа и выхода срабатывают, если у обоих включён **Generate Overlap Events**.
+- **Block** с обеих сторон — компоненты блокируют движение друг друга.
+
+Поэтому если капсула блокирует **WorldDynamic**, она всё равно сможет войти в зону лампы, настроенную на **Overlap** для **Pawn**.
+
 ### Меняем параметры компонента из графа
 
 Перетащите **Point Light** из **Components** в **EventGraph**. От его синего выхода добавьте два узла **Set Visibility**, по одному для входа и выхода. Оба получат один и тот же источник света в **Target**, поэтому смогут включать и выключать именно его.
@@ -593,6 +607,7 @@ ActorBeginOverlap включает Point Light, ActorEndOverlap выключае
 - [Панель Components — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?lang=en-US) — добавление компонентов, иерархия, изменение трансформации во Viewport и Details.
 - [Point Lights — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/point-lights-in-unreal-engine?lang=en-US) — параметры точечного света и управление его видимостью.
 - [События Blueprint — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/events-in-unreal-engine?lang=en-US) — Actor Begin Overlap, Actor End Overlap и условия их вызова.
+- [Обзор коллизий — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview) — как сочетаются ответы двух компонентов.
 - [Настройки коллизии — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine) — Query Only, пресеты и ответы Overlap, Block, Ignore.
 
 - [Открытие редакторов ассетов — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/API/Editor/UnrealEd/EAssetEditorOpenLocation) — варианты закрепления вкладок, включая LastDockedWindowOrMainWindow.
