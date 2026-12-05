@@ -325,7 +325,8 @@ Git сохраняет историю проекта, чтобы можно бы
 В последнем примере `T_` обозначает тип, `Lamp` — к чему относится текстура, `BaseColor` — для чего она нужна, а `01` отличает один вариант от другого. Уточнение и номер добавляем по необходимости.
 
 - **Epic Games** объясняет схему имени и даёт таблицу префиксов. На неё опираются примеры выше. [Официальные рекомендации Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects)
-- **Allar** подробнее разбирает префиксы и суффиксы. В его схеме модель лампы называлась бы `S_Lamp`. Версия гайда для UE5 помечена как черновик. [Гайд Allar на GitHub](https://github.com/Allar/ue5-style-guide/tree/v2#anc)
+- **Гайд Allar** подробнее разбирает префиксы и суффиксы. В его схеме модель лампы называлась бы `S_Lamp`. Версия для UE5 помечена как черновик. [Гайд Allar для UE5](https://github.com/Allar/ue5-style-guide/tree/v2#anc)
+- **Русский перевод гайда Allar для UE4** пригодится, если удобнее читать объяснения и примеры по-русски. [Перевод CosmoMyzrailGorynych](https://github.com/CosmoMyzrailGorynych/ue4-style-guide-rus/tree/master#anc)
 
 В командном проекте придерживайтесь принятой схемы, чтобы искать ассеты одного типа по одному префиксу.
 
@@ -580,7 +581,7 @@ ActorBeginOverlap включает Point Light, ActorEndOverlap выключае
 - [Стартовая карта проекта — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/changing-the-default-level-of-an-unreal-engine-project) — настройки карты при запуске редактора и игры.
 - [Папки Content Browser — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/sources-panel-reference-in-unreal-engine?lang=en-US) — создание папок и Set Color.
 - [Работа с ассетами — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-assets-in-unreal-engine) — создание, редактирование и ссылки между ресурсами.
-- [Именование ассетов](#как-называть-ассеты) — рекомендации Epic и гайд Allar.
+- [Именование ассетов](#как-называть-ассеты) — рекомендации Epic, гайд Allar и перевод на русский.
 - [Blueprint Class — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?lang=en-US) — класс, родитель, экземпляры на уровне и упрощённый режим Data-Only Blueprint.
 - [Интерфейс редактора Blueprint — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine?lang=en-US) — Components, My Blueprint, графы и Details.
 - [Узлы и провода Blueprint — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/nodes-in-unreal-engine) — входы и выходы, выполнение, данные и поиск от пина.
