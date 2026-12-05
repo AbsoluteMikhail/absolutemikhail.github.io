@@ -2,22 +2,138 @@
 type: lesson
 course: unreal-for-programmers
 title: Шар и разрушаемые кубы — столкновения, Flow Control и таймеры
-description: Двигаем шар на Event Tick, отражаем его от стен, уменьшаем прочность кубов при ударе и запускаем новые шары по таймеру.
+description: Доделываем портал, разбираем коллизии и собираем мини-арканоид с отскакивающим шаром, разрушаемыми кубами и спавнером.
 block: Первые шаги в Unreal Engine
 status: Урок
 pain: Как понять, какой узел выполняется каждый кадр, какой срабатывает при попадании, а какой продолжает цепочку позже?
 mainIdea: Tick двигает шар, Hit сообщает о столкновении, а таймер запускает новые шары с интервалом.
 order: 2
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
-Соберём на тестовой карте мини-арканоид. Шар летит вперёд, отскакивает от стен и с каждым ударом отнимает у куба одну жизнь. На кубе видно, сколько ударов он ещё выдержит. Дочерний куб вдобавок меняет материал при попадании. Когда всё заработает с одним шаром, добавим спавнер.
+Сначала доделаем портал из домашнего задания. На его примере разберёмся, откуда Blueprint узнаёт, кто вошёл в зону, и как один актор может переместить другой. Затем соберём мини-арканоид. Шар будет отскакивать от стен и отнимать у кубов прочность, а спавнер будет выпускать новые шары по таймеру.
 
-Достаточно проекта Third Person в Unreal Engine 5 из [первого урока](/academy/unreal-for-programmers/01-blueprint-lamp). Откройте свою тестовую карту, возьмите обычные сферы и кубы и сохраните Blueprint в папке проекта. Имена классов ниже совпадают с примером занятия.
+Продолжаем в проекте Third Person из [первого урока](/academy/unreal-for-programmers/01-blueprint-lamp). Для первой части подойдёт пустой Actor Blueprint с двумя зонами. Модель и свечение можно добавить позже.
 
-## Разминка — лампа и события зоны
+## Разбор домашнего задания {#разминка-лампа-и-события-зоны}
 
-Откройте домашний Blueprint. Найдите компонент зоны и проследите две цепочки: `Begin Overlap → включить свет` и `End Overlap → выключить свет`. Проверьте вход, выход и повторный вход в Play. Персонаж свободно проходит сквозь зону лампы. А что произойдёт, если на пути шара поставить стену?
+На занятии ученик показал свою версию домашки — `BP_MagicPortal`. Когда персонаж подходит к арке, появляется поверхность портала и включается свет. Когда он уходит, оба компонента снова скрываются.
+
+![Event Graph BP_MagicPortal. Begin Overlap показывает Portal Surface и Portal Light, End Overlap скрывает их.](/academy/unreal-for-programmers/portal-homework-graph.webp)
+
+Обе цепочки начинаются с событий `ActivationSphere`. Синий пин `Other Actor` даёт ссылку на того, кто вошёл в сферу или вышел из неё. Узел `==` сравнивает эту ссылку с результатом `Get Player Pawn` с индексом `0`. `Branch` пропускает выполнение дальше только при совпадении. На входе два узла `Set Visibility` включают `Portal Surface` и `Portal Light`. На выходе те же два компонента получают `New Visibility = false`.
+
+В Play подойдите к порталу, отойдите и вернитесь. Поверхность и свет снова должны включиться. Если у вас из домашки получилась лампа или сигнальный столб, проверьте ту же последовательность на своём объекте.
+
+## Почему через портал не пройти
+
+На занятии подсветка включалась, но персонаж упирался в поверхность портала. `Set Visibility` меняет видимость компонента. Коллизия настраивается отдельно, поэтому даже скрытая поверхность может остановить игрока.
+
+### Смотрим коллизию на уровне
+
+В верхней панели Viewport откройте меню режима отображения `Lit` и выберите **Player Collision**. Так видно, где на карте находятся формы коллизии, с которыми может столкнуться пешка. На кадре цветная геометрия видна прямо в проходе. После проверки вернитесь в `Lit`. [Epic Games — режимы Viewport](https://dev.epicgames.com/documentation/unreal-engine/viewport-modes-in-unreal-engine#playercollision)
+
+![Player Collision в меню Viewport. Цветная форма коллизии видна в проходе портала.](/academy/unreal-for-programmers/portal-player-collision.webp)
+
+### Проверяем форму коллизии меша
+
+Откройте Static Mesh арки в Content Browser. В редакторе меша нажмите значок глаза над Viewport и включите **Simple Collision**. Зелёный каркас показывает упрощённые формы коллизии меша. На скриншоте у арки три формы: две по сторонам и одна сверху. Посмотрите, остаётся ли между ними место для капсулы персонажа.
+
+![Static Mesh Editor. Простая коллизия арки показана зелёными контурами вокруг стоек и перекладины.](/academy/unreal-for-programmers/portal-simple-collision.webp)
+
+Если форму нужно поправить, откройте меню **Collision**. Команда **Add Box Simplified Collision** добавит бокс размером со весь меш. Для арки такой бокс перекроет проход, пока вы его не уменьшите и не подгоните. Расставьте отдельные боксы по стойкам и над проходом. Правка сохранится в ассете меша и затронет все его экземпляры. [Epic Games — простая коллизия Static Mesh](https://dev.epicgames.com/documentation/en-us/unreal-engine/add-simple-collision-to-a-static-mesh-in-unreal-engine)
+
+![Меню Collision в Static Mesh Editor с командой Add Box Simplified Collision.](/academy/unreal-for-programmers/portal-add-box-collision.webp)
+
+Если меш и зона смещены друг относительно друга, сравните их относительные трансформации в Blueprint. У меша может быть смещён `pivot` — точка, вокруг которой он вращается и масштабируется. Подвиньте меш относительно корня Blueprint, а зону выставьте отдельно.
+
+### Оставляем проход и проверяем событие
+
+В `BP_MagicPortal` выберите компонент `PortalSurface`. Если он нужен только для визуального эффекта, поставьте ему **No Collision**. Если поверхность должна реагировать на другие объекты, оставьте нужные ответы на их каналы и выставьте **Ignore** для `Pawn`. Проверьте у капсулы персонажа `Object Type = Pawn`. Если вы используете свой тип объекта, настройте ответ на него. Запустите Play и проверьте, что через арку теперь можно пройти.
+
+За события подсветки отвечает `ActivationSphere`. Дальше добавим отдельный `Box` для телепорта. В настройках обеих зон **Pawn → Overlap** позволяет капсуле пройти насквозь. Чтобы сработали `Begin Overlap` и `End Overlap`, включите **Generate Overlap Events** у зоны и у капсулы. Проверьте и обратный ответ: если капсула игнорирует тип объекта зоны, событие не придёт. [Epic Games — OnComponentBeginOverlap](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Components/UPrimitiveComponent/OnComponentBeginOverlap?application_version=5.5)
+
+## Доделываем портал
+
+### Разделяем приближение и вход
+
+Оставьте `ActivationSphere` вокруг арки для подсветки. Добавьте `Box Collision`, назовите его `Box` и подгоните его размер под проход. Если у вас пустой Blueprint, поставьте его на уровень и используйте этот бокс как зону входа.
+
+У `Box` выберите пресет `Custom` и `Collision Enabled → Query Only`. Примените настройки перекрытия из предыдущего шага и добавьте `On Component Begin Overlap (Box)`. Для первого прогона подключите белый провод из события в `Print String`, а в `In String` передайте имя из `Other Actor → Get Display Name`. Подойдите к арке и затем пройдите сквозь неё. Имя персонажа должно появиться при входе в бокс.
+
+### Проверяем, кто вошёл
+
+`Other Actor` — ссылка на весь вошедший объект. `Other Comp` указывает на конкретный компонент, например капсулу персонажа. Для телепорта нужна ссылка на актор целиком.
+
+**Почему `Player Index = 0`?** `Get Player Pawn` берёт `PlayerController` по индексу и возвращает пешку, которой тот сейчас управляет. Индексы начинаются с нуля, а локальные игроки идут первыми. В одиночной игре и на обычном сетевом клиенте с одним локальным игроком `0` даёт его пешку, если она уже под управлением. В сплитскрине это первый локальный игрок. [Epic Games — Get Player Pawn](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Game/GetPlayerPawn)
+
+На сервере индекс `0` по-прежнему указывает только на одну запись. На listen-сервере с одним локальным игроком это пешка хоста, на выделенном сервере локального игрока нет, и первой записью может быть контроллер подключённого клиента. Для портала, который должен принимать любого игрока, берите `Other Actor` из события входа и проверяйте его. [Epic Games — порядок PlayerController](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UGameplayStatics/GetPlayerController)
+
+![Четыре варианта проверки Other Actor. Cast To Character, сравнение с Get Player Pawn(0), поиск компонента через Get Component by Class и проверка тега Player.](/academy/unreal-for-programmers/portal-actor-checks.webp)
+
+На скриншоте собраны четыре отдельных варианта. Чтобы попробовать один, подключите белый провод из `Begin Overlap` к `Cast`, `Is Valid` или нужному `Branch`.
+
+| Кого пропускает портал | Что проверить |
+| --- | --- |
+| Одну конкретную пешку | Сравните `Other Actor` с `Get Player Pawn(0)` через `==`. Ветка `True` сработает, только если это один и тот же объект. |
+| Акторов одного точного класса | Получите класс через `Get Class` и сравните его с нужным классом через `==`. Дочерний класс при таком сравнении даст `False`. |
+| Персонажей нужного класса и его потомков | Подайте `Other Actor` в `Object` узла `Cast To Character` или приведите к своему базовому Blueprint персонажа. После удачного Cast можно пользоваться функциями этого класса. Чтобы пропускать только персонажей под управлением человека, вызовите `Is Player Controlled` на `As Character` и передайте результат в `Branch`. |
+| Акторов с нужным тегом | Вызовите `Actor Has Tag` у `Other Actor` и передайте результат в `Branch`. В графе проверяется тег `Player`. Добавьте его вручную в `Actor → Tags` у тех, кому разрешён проход. |
+| Акторов с нужным компонентом | В `Get Component by Class` подайте `Other Actor` в `Target` и выберите конкретный класс компонента. Например, это может быть ваш компонент доступа к порталу. Передайте найденный компонент в `Is Valid`. Если компонента нет, продолжения по `Is Valid` не будет. |
+
+Если разные классы должны поддерживать общую команду, можно проверить `Does Implement Interface`. К этому способу вернёмся в [уроке про взаимодействие с дверью и алтарём](/academy/unreal-for-programmers/04-door-interaction#вводим-контракт-взаимодействия).
+
+В итоговом графе используем `Cast To Character`. Белый провод из события входа подключите к Cast, а синий `Other Actor` — к `Object`. С успешного выхода продолжим цепочку телепорта. `Cast Failed` подключите к `Print String` с текстом «каст провален». Эта ветка сработает, только если какой-то объект вызвал Overlap и оказался вне класса `Character`.
+
+### Разбираем Transform и координаты
+
+`Transform` — структура из трёх частей: `Location` хранит положение, `Rotation` — поворот, `Scale` — масштаб. У `Portal Surface` можно запросить трансформацию в двух системах координат.
+
+- `Get Relative Transform` возвращает трансформацию компонента относительно его родителя. Если передвинуть портал целиком, смещение поверхности относительно родительского компонента сохранится.
+- `Get World Transform` возвращает трансформацию в координатах уровня. Когда портал перемещается вместе с поверхностью, её мировое положение меняется.
+
+Например, у родителя `X = 100`, поворот равен нулю, масштаб равен `1`. Если у поверхности относительный `X = 10`, её мировой `X` будет `110`. Передавайте мировые значения в `Set World Transform`, а относительные — в `Set Relative Transform`. [Epic Games — Get Relative Transform](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Transformation/GetRelativeTransform)
+
+![Граф Portal Surface. Верхняя цепочка меняет мировую координату X через Break и Make, нижняя показывает чтение и запись относительной трансформации.](/academy/unreal-for-programmers/portal-transform-break-make.webp)
+
+1. Подайте `Get World Transform` поверхности в `Break Transform`. Узел разложит структуру на `Location`, `Rotation` и `Scale`.
+2. Передайте `Location` в `Break Vector`, чтобы получить числа `X`, `Y`, `Z`. Как на скриншоте, прибавьте к `X` единицу через `+`. В `Make Vector` подайте новый `X` и исходные `Y` и `Z`.
+3. Новый вектор подключите к `Location` в `Make Transform`, туда же передайте исходные `Rotation` и `Scale`. На выходе получится трансформация со сдвигом на `+1` по мировой оси X. Передайте её в `New Transform` узла `Set World Transform`, а саму поверхность — в `Target`.
+
+`Break` и `Make` работают и с другими структурами Blueprint. Если поля нужны прямо на узле, щёлкните правой кнопкой по пину структуры и выберите `Split Struct Pin`. Команда `Recombine Struct Pin` вернёт единый пин. [Epic Games — структуры Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprint-struct-variables-in-unreal-engine)
+
+Зелёные узлы чтения и расчёта на этом графе отдают значения, когда они нужны следующему узлу. `Set World Transform` меняет компонент, когда в его белый вход приходит выполнение. На скриншоте этот вход свободен. Чтобы проверить пример, временно подключите его к `BeginPlay` и замените `+1` на `+100`. При запуске поверхность сдвинется по мировой оси X, сохранив поворот и масштаб. Нижняя цепочка возвращает компоненту его текущую относительную трансформацию, поэтому при запуске сама по себе поверхность не сдвинет. После опыта уберите временное соединение. [Epic Games — чистые функции и выполнение](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine)
+
+### Выбираем место назначения {#дополнительно-точка-назначения-для-портала}
+
+1. Поставьте на уровень `Target Point` вне зон портала. Оставьте место для капсулы персонажа, в том числе по высоте. `Set Actor Location` поставит центр капсулы персонажа в эту точку.
+2. В `BP_MagicPortal` создайте переменную `Location to Move` типа `Target Point Object Reference`, включите `Instance Editable` и скомпилируйте Blueprint. Выделите экземпляр портала на карте и назначьте `Target Point` в его `Details`. Это ссылка на конкретную точку на уровне. Два экземпляра портала могут ссылаться на разные точки. [Epic Games — ссылки на акторы](https://dev.epicgames.com/documentation/unreal-engine/set-and-get-an-actor-reference-in-unreal-engine)
+3. Перетащите `Location to Move` в граф как `Get`. Нажмите на узел правой кнопкой и выберите `Convert to Validated Get`. Подайте в него белый провод с успешного выхода Cast. `Is Valid` пропускает выполнение дальше, если точка задана и доступна. Подключите `Is Not Valid` к `Print String` с сообщением «локация не установлена».
+4. С выхода `Is Valid` вызовите `Set Actor Location`. В `Target` подайте `As Character` из Cast, а в `New Location` — результат `Get Actor Location`, вызванного у `Location to Move`. Так точка даёт мировые координаты, а перемещается вошедший персонаж. Как на графе, оставьте `Sweep` выключенным и включите `Teleport`. Поворот персонажа при этом сохраняется. [Epic Games — Set Actor Location](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/K2_SetActorLocation?application_version=5.5)
+
+![В Details выбранного портала поле Location to Move ссылается на Target Point справа от арки.](/academy/unreal-for-programmers/portal-target-point.webp)
+
+:::blueprintue Event Graph телепорта BP_MagicPortal
+https://blueprintue.com/blueprint/ti77kc4l/
+/academy/unreal-for-programmers/portal-teleport-graph.webp
+Итоговый граф портала. Begin Overlap передаёт Other Actor в Cast To Character, затем Validated Get проверяет Location to Move. На успешной ветке Set Actor Location переносит персонажа.
+:::
+
+### Сравниваем узлы перемещения
+
+В основном графе выключенный `Sweep` означает, что стены между порталом и точкой назначения не влияют на перенос. При включённом `Sweep` Unreal проверяет путь корневого компонента и может остановить движение раньше. Галочка `Teleport` у `Set Actor Location` отвечает за состояние физики, например за сохранение физической скорости. Если нужно задать и поворот, можно использовать `Set Actor Location and Rotation`. [Epic Games — Set Actor Location and Rotation](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/K2_SetActorLocationAndRotation?application_version=5.5)
+
+Внизу графа есть отдельный вариант с `Arrow` и узлом `Teleport`. Стрелка задаёт выход относительно портала, поэтому выход перемещается вместе с ним. В `Dest Location` и `Dest Rotation` идут мировые положение и поворот стрелки. Чтобы попробовать эту ветку, поставьте `Teleport` после успешного Cast и подключите `As Character` к `Target` вместо значения `self`, которое видно на скриншоте. У этой ветки точка берётся из стрелки, поэтому проверка `Location to Move` ей не нужна. `Teleport` возвращает `false`, если актор не помещается в месте назначения. [Epic Games — Teleport](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Transformation/Teleport)
+
+Проверьте основной граф в Play. При приближении загорается подсветка. При входе с пустой ссылкой появляется подсказка. После назначения свободной точки персонаж переносится в неё. Если точка вне сферы, подсветка гаснет. Если портал переместился сам, проверьте провод от `As Character` к `Target`. Дальше включим `Sweep` у шара, чтобы он останавливался у стены и мог от неё отскочить.
+
+### Зачем нужны кватернионы
+
+Поворот стрелки на выходе из портала мы передаём как `Rotator`. В Blueprint это три угла в градусах — `Pitch` (наклон вверх и вниз), `Yaw` (поворот влево и вправо) и `Roll` (крен). Внутри `Transform` Unreal хранит тот же поворот как кватернион (`FQuat` в C++). [Epic Games — Rotator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Math/TRotator?application_version=5.5) · [Epic Games — Transform](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Math/TTransform?application_version=5.5)
+
+**Gimbal lock**, или шарнирный замок, возникает, когда две оси в представлении через три угла совмещаются. Например, при `Pitch = 90°` изменения `Yaw` и `Roll` действуют вокруг одной оси, и одна степень свободы теряется. Даниил Басманов показывает это на схемах. [«Кручу-верчу, запутать хочу: углы Эйлера и Gimbal lock» на Хабре](https://habr.com/ru/articles/183116/)
+
+Кватернион можно представить как один поворот на заданный угол вокруг произвольной оси. Это удобно, когда нужно объединять повороты или плавно переходить от одной ориентации к другой: при вычислениях в кватернионах шарнирного замка нет. Для нашего портала достаточно взять `Rotator` с выхода `Get World Rotation` у стрелки. [Epic Games — кватернионы](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/TQuat?application_version=5.8)
 
 ## Двигаем шар на Event Tick
 
@@ -26,7 +142,23 @@ updated: 2026-12-04
 3. Добавьте **Speed** (`Float`, например 600) и **Direction** (`Vector`). В `BeginPlay` запишите в Direction результат `Get Actor Forward Vector`. Теперь старт задаёт поворот экземпляра.
 4. В `Event Tick` умножьте `Direction × Speed × Delta Seconds` и передайте полученный вектор в `Delta Location` узла `Add Actor World Offset`. Включите **Sweep**.
 
-Speed задаёт скорость в сантиметрах в секунду. Умножаем её на `Delta Seconds` и получаем расстояние, которое шар должен пройти за кадр. Sweep проверяет путь **корневого компонента** шара и останавливает движение у препятствия. Разместите шар над полом так, чтобы он ничего не касался. Направьте его под углом к стене и нажмите Play. На этом шаге шар долетит до стены и остановится. [Epic Games — Add Actor World Offset](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/K2_AddActorWorldOffset?application_version=5.5)
+Sweep проверяет путь **корневого компонента** шара и останавливает движение у препятствия. Разместите шар над полом так, чтобы он ничего не касался. Направьте его под углом к стене и нажмите Play. На этом шаге шар долетит до стены и остановится. [Epic Games — Add Actor World Offset](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/K2_AddActorWorldOffset?application_version=5.5)
+
+### Зачем умножать на Delta Seconds
+
+`Event Tick` у шара выполняется каждый кадр. Пин `Delta Seconds` показывает, сколько секунд прошло с предыдущего кадра. `Speed` задана в сантиметрах в секунду. Умножаем её на время кадра и получаем, на сколько сантиметров нужно сдвинуть шар.
+
+Возьмём шар со скоростью **600 см/с** и посмотрим, как он летит по прямой без препятствий.
+
+- **24 FPS.** Кадр длится примерно 42 мс, или 0,042 с. Точный шаг равен `600 × (1 / 24) = 25` см.
+- **120 FPS.** Кадр длится примерно 8 мс, или 0,008 с. Точный шаг равен `600 × (1 / 120) = 5` см.
+
+За секунду шар пройдёт **600 см** в обоих случаях. При 24 FPS он делает 24 шага по 25 см, а при 120 FPS — 120 шагов по 5 см. Если убрать `Delta Seconds` из формулы, шар будет сдвигаться на 600 см каждый кадр. При 24 FPS получится 14 400 см за секунду, а при 120 FPS — 72 000 см. Разница в пять раз.
+
+От частоты кадров иногда зависело даже поведение, которое с движением не связано.
+
+- В **Red Dead Online** на PC персонаж при высоком FPS худел быстрее задуманного. В сюжетном режиме при высоком FPS быстрее истощались ядра характеристик. [Примечания Rockstar к обновлению 1.14](https://support.rockstargames.com/articles/78njjHNb0mFdpy2mIJcqJU/red-dead-redemption-2-title-update-1-14-notes-ps4-xbox-one-pc-stadia)
+- В **Dark Souls II** частота кадров влияла на износ оружия при ударах по телам поверженных противников и дружественным персонажам. При 60 FPS проблема была особенно заметна. [Анонс исправления в Steam](https://steamcommunity.com/app/236430/discussions/0/618459405727869821/?ctp=2&l=english)
 
 ## Отражаем шар от стены
 
@@ -90,12 +222,6 @@ Speed задаёт скорость в сантиметрах в секунду.
 
 Очистите массив **Cubes** в начале построения. Добавляйте в него `Return Value` каждого Add Static Mesh Component через `Add`. Тип элемента — **Static Mesh Component Object Reference**. Для проверки на BeginPlay сделайте `ForEachLoop` по Cubes и назначьте всем компонентам один контрастный материал. Размер массива при настройках 3 × 3 должен быть 9. Это упражнение на компоненты одного Actor. Сетку из отдельных **BP_Cube** с собственной прочностью соберём в домашнем задании. [Epic Games — Construction Script](https://dev.epicgames.com/documentation/en-us/unreal-engine/construction-script-in-unreal-engine)
 
-## Дополнительно — точка назначения для портала
-
-Если хотите развить домашний Blueprint, поставьте на карту **Target Point** и создайте в портале переменную **Destination** типа `Target Point Object Reference` с `Instance Editable`. Назначьте точку у экземпляра портала в Details. В `Begin Overlap` проверьте, что `Other Actor` — нужный персонаж и что Destination проходит `Is Valid?`. Передайте позицию и поворот точки в `Set Actor Location and Rotation`, а персонажа — в Target. Поставьте точку вне всех зон порталов и оставьте вокруг неё место для капсулы. Сначала проверьте пустую ссылку, затем назначьте точку и повторите тест. Поворот камеры при телепорте можно проверить отдельно от поворота самого Actor.
-
-Если видимый меш смещён от зоны, сравните их относительные трансформации и положение **pivot** модели. Именно вокруг этой точки вращается и масштабируется меш. Для простой правки можно сдвинуть дочерний меш относительно корня Blueprint, а зону отрегулировать отдельно.
-
 ## Самостоятельная проверка
 
 - Один шар летит в направлении старта и отскакивает от двух стен.
@@ -116,14 +242,14 @@ Speed задаёт скорость в сантиметрах в секунду.
 
 ## Материалы для справки
 
-- [Blueprint Events — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/events-in-unreal-engine) — Tick, Hit и Overlap.
+- [Blueprint Events — Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/events-in-unreal-engine) — Tick, Delta Seconds, Hit и Overlap.
 - [Flow Control — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/flow-control-in-unreal-engine) — Branch, Sequence и циклы.
 - [Using Timers — Epic Games](https://dev.epicgames.com/documentation/unreal-engine/using-timers?application_version=4.27) — запуск, повторение и остановка таймера.
 - [Моё видео о наследовании в Blueprint](https://youtu.be/Aa0PoQwDKMI) — продолжение примера с дочерним классом.
 
 ## Авторство и материалы
 
-Я собрал этот пример для живого занятия и переработал его в шаги для самостоятельного повторения. Редактор, встроенные примитивы и шаблон Third Person принадлежат Epic Games. Лицензия 0BSD относится к моим учебным Blueprint-примерам. [Общие условия материалов курса](/academy/unreal-for-programmers#авторство-и-материалы)
+Я собрал примеры для живого занятия и переработал их в шаги для самостоятельного повторения. Портал и граф подсветки собрал мой ученик, разбор и скриншоты публикуются с его разрешения. Граф телепорта я разместил на BlueprintUE. Редактор, встроенные примитивы и шаблон Third Person принадлежат Epic Games. Лицензия 0BSD относится к моим учебным Blueprint-примерам. [Общие условия материалов курса](/academy/unreal-for-programmers#авторство-и-материалы)
 
 ## Вопросы и помощь
 
