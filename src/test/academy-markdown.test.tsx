@@ -14,10 +14,10 @@ const renderMarkdown = (content: string) =>
 
 describe("Academy Markdown extensions", () => {
   it("resolves the community contact from its source and preserves the mentoring anchor", () => {
-    renderMarkdown("[Telegram](contact:telegram-community) и [Менторинг](/#mentoring)");
+    renderMarkdown("[Telegram](contact:telegram-community) и [Менторинг](/mikhail/#mentoring)");
     expect(screen.getByRole("link", { name: "Telegram" })).toHaveAttribute("href", telegramCommunityUrl);
     expect(screen.getByRole("link", { name: "Telegram" })).toHaveAttribute("target", "_blank");
-    expect(screen.getByRole("link", { name: "Менторинг" })).toHaveAttribute("href", "/#mentoring");
+    expect(screen.getByRole("link", { name: "Менторинг" })).toHaveAttribute("href", "/mikhail/#mentoring");
   });
   it("keeps links clickable inside emphasis", () => {
     renderMarkdown("**[harness](https://code.claude.com/docs/en/glossary)**");
