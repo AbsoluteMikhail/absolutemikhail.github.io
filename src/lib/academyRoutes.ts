@@ -89,7 +89,7 @@ export const getAcademyMetadata = (pathname: string): PageMetadata => {
   }
   const title = route.type === "topic" ? `${route.topic.title} — материалы`
     : route.type === "course" ? route.course.title
-    : `${route.lesson.meta.title} — урок ${route.course.lessons.indexOf(route.lesson) + 1}`;
+    : `${route.lesson.meta.title} — урок ${route.lesson.order}`;
   const description = route.type === "topic" ? route.topic.description
     : route.type === "course" ? route.course.description : route.lesson.meta.description;
   if (route.type === "topic") {

@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
+import { academyLessonRedirects } from "../src/constants/academyLessonRedirects.js";
 import {
   absoluteUrl,
   canonicalUrl,
@@ -207,6 +208,21 @@ for (const pathname of outputPaths) {
 
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(outputPath, html, "utf8");
+}
+
+// Old bookmarks must work on GitHub Pages before the app boots.
+for (const [from, to] of academyLessonRedirects) {
+  if (outputPaths.has(from) || !renderedPaths.has(to)) throw new Error(`Invalid lesson redirect: ${from} -> ${to}`);
+  const directory = resolve(distDirectory, from.slice(1));
+  await mkdir(directory, { recursive: true });
+  await writeFile(resolve(directory, "index.html"), `<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Адрес урока изменился</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${canonicalUrl(to)}">
+<script>location.replace("${to}/" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=${to}/">
+</head><body><a href="${to}/">Открыть урок по новому адресу</a></body></html>`, "utf8");
 }
 
 const sitemapEntries = [...outputPaths].flatMap((pathname) => {

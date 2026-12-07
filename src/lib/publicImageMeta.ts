@@ -117,6 +117,7 @@ export const publicImageMeta: Record<string, { width: number; height: number; sr
   "/academy/unreal-for-programmers/point-light-visible-off.webp": { width: 906, height: 201 },
   "/academy/unreal-for-programmers/trigger-lamp-construction-script.webp": { width: 1649, height: 963 },
   "/academy/unreal-for-programmers/trigger-lamp-event-graph.webp": { width: 1958, height: 1489 },
+  "/academy/unreal-for-programmers/uobject-inheritance.webp": { width: 1536, height: 1024 },
   "/academy/unreal-for-programmers/portal-homework-graph.webp": { width: 1887, height: 1354 },
   "/academy/unreal-for-programmers/portal-player-collision.webp": { width: 2495, height: 1660 },
   "/academy/unreal-for-programmers/portal-simple-collision.webp": { width: 2225, height: 1730 },

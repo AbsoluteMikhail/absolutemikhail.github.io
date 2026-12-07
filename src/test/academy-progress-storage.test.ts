@@ -7,6 +7,16 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 describe("saved Academy reading", () => {
+  it("keeps the furthest valid position when a lesson URL changes", () => {
+    const old = "/academy/unreal-for-programmers/02-alarm-lights";
+    const current = "/academy/unreal-for-programmers/02-ball-and-bricks";
+    const saved = { percent: 72, heading: "длина-направления", savedAt: 100 };
+    const earlier = { ...saved, percent: 10 };
+    for (const data of [{ [old]: saved, [current]: earlier }, { [current]: saved, [old]: earlier }]) {
+      expect(parseAcademyProgress(JSON.stringify(data), 200)).toEqual({ [current]: saved });
+    }
+  });
+
   it("retains the furthest reading position after reopening the beginning", () => {
     expect(saveAcademyProgress(path, 54, "практика")).toBe(true);
     saveAcademyProgress(path, 0, "");

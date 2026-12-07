@@ -19,6 +19,10 @@ describe("Academy route metadata", () => {
     expect(getAcademyMetadata(`/academy/${course.slug}/${course.lessons[0].slug}`).description).toBe(course.lessons[0].meta.description);
   });
 
+  it("uses the lesson number from the syllabus even with a lesson zero", () => {
+    expect(getAcademyMetadata("/academy/unreal-for-programmers/04-arkanoid-game-rules").title).toContain("— урок 4 |");
+  });
+
   it("resolves trailing slashes and excludes unknown or overlong routes from indexing", () => {
     expect(getAcademyRoute("/academy/ue-cpp-blueprint-devs/").type).toBe("course");
     for (const path of ["/academy/missing", "/academy/topics/missing", "/academy/topics/cpp/extra", "/academy/ue-cpp-blueprint-devs/01-ue-cpp-environment/extra"]) {

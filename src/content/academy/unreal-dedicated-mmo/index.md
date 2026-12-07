@@ -33,7 +33,7 @@ updated: 2026-11-16
 - Базовый цикл своей игры уже работает, проект собирается и хранится в системе контроля версий.
 - Для блока backend понадобятся основы HTTP и SQL. Если их нет, подготовка потребует отдельного времени.
 
-Если сетевые основы ещё не проверены, сначала пройдите занятия [на Blueprint](/academy/unreal-for-programmers/08a-blueprint-network-state) и [в C++](/academy/unreal-for-programmers/27a-cpp-networking) из базового курса. Здесь мы опираемся на них и не начинаем репликацию заново.
+Если сетевые основы ещё не проверены, сначала пройдите занятия [на Blueprint](/academy/unreal-for-programmers/11-blueprint-network-state) и [в C++](/academy/unreal-for-programmers/31-cpp-networking) из базового курса. Здесь мы опираемся на них и не начинаем репликацию заново.
 
 ## Как устроена практика
 

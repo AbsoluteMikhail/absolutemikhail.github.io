@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { academyLessonRedirects } from "@/constants/academyLessonRedirects";
 import { isLessonReady, type AcademyCourse } from "@/lib/academy";
 
 export const ACADEMY_PROGRESS_KEY = "gamepunk-academy-progress-v1";
@@ -21,7 +22,11 @@ export const parseAcademyProgress = (raw: string | null, now = Date.now()): Read
         || typeof record.heading !== "string" || record.heading.length > 500
         || typeof record.savedAt !== "number" || !Number.isFinite(record.savedAt)
         || record.savedAt > now || now - record.savedAt >= ACADEMY_PROGRESS_MAX_AGE) continue;
-      records[path] = { percent: record.percent, heading: record.heading, savedAt: record.savedAt };
+      const current = academyLessonRedirects.get(path) ?? path;
+      const previous = records[current];
+      if (previous && (previous.percent > record.percent ||
+        (previous.percent === record.percent && previous.savedAt >= record.savedAt))) continue;
+      records[current] = { percent: record.percent, heading: record.heading, savedAt: record.savedAt };
     }
     return records;
   } catch { return {}; }
