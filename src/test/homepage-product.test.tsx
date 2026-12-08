@@ -15,9 +15,9 @@ import {
 } from "@/lib/academy";
 
 describe("homepage product hierarchy", () => {
-  it("puts games and academy before production experience in the document order", () => {
+  it("keeps the work history inside the timeline after mentoring", () => {
     const { container } = render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={["/mikhail/"]}>
         <Index />
       </MemoryRouter>,
     );
@@ -25,13 +25,11 @@ describe("homepage product hierarchy", () => {
     const games = container.querySelector("#games");
     const academy = container.querySelector("#academy");
     const mentoring = container.querySelector("#mentoring");
-    const production = container.querySelector("#production");
     const timeline = container.querySelector("#timeline");
 
     expect(games).not.toBeNull();
     expect(academy).not.toBeNull();
     expect(mentoring).not.toBeNull();
-    expect(production).not.toBeNull();
     expect(timeline).not.toBeNull();
 
     const position = (node: Element | null) =>
@@ -39,8 +37,13 @@ describe("homepage product hierarchy", () => {
 
     expect(position(games)).toBeLessThan(position(academy));
     expect(position(academy)).toBeLessThan(position(mentoring));
-    expect(position(mentoring)).toBeLessThan(position(production));
-    expect(position(production)).toBeLessThan(position(timeline));
+    expect(position(mentoring)).toBeLessThan(position(timeline));
+    expect(container.querySelector("section#production, section#foundation")).toBeNull();
+    expect(timeline?.querySelector("#production")).toHaveTextContent("GamePunk");
+    expect(timeline?.querySelector("#foundation")).toHaveTextContent("Тензор");
+    expect(timeline).toHaveTextContent("Первая работа в IT");
+    expect(container.querySelector('#proof a[href$="#timeline"]')).toHaveAttribute("href", "/mikhail/#timeline");
+    expect(container.querySelector('a[href$="#production"], a[href$="#foundation"]')).toBeNull();
   });
 
   it("shows a featured project subset rather than the full non-frozen catalog", () => {
@@ -77,13 +80,15 @@ describe("homepage product hierarchy", () => {
 
   it("keeps mentoring contact actions and clarifies format boundaries", () => {
     render(<MentoringSection />);
-    expect(screen.getByRole("button", { name: "Выбрать консультацию" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Разобрать проект" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Записаться на консультацию" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Разобрать мой проект" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Обсудить архитектуру" })).toBeInTheDocument();
-    expect(screen.getByText(/не заменяет полный аудит/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Обсудить задачу" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Отзывы учеников" })).toHaveAttribute("href", "#mentee-reviews");
+    expect(screen.getByText(/полный аудит/i)).toBeInTheDocument();
     expect(screen.getAllByRole("list", { name: "Что разберём" })).toHaveLength(3);
-    expect(screen.getAllByText(/До встречи:/)).toHaveLength(3);
-    expect(screen.getAllByText(/После встречи:/)).toHaveLength(3);
+    expect(screen.getAllByText(/^До встречи$/)).toHaveLength(3);
+    expect(screen.getAllByText(/^После встречи$/)).toHaveLength(3);
   });
 });
 

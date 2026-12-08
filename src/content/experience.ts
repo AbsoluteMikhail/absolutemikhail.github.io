@@ -1,3 +1,4 @@
+// Подробная трудовая биография для архива. На сайте публикуется только хронология из timeline.ts.
 export interface ExperienceCase {
   company: string;
   period: string;

@@ -64,7 +64,6 @@ const SiteFooter = ({ projectsPage = false }: SiteFooterProps) => {
                   { label: "Проекты", href: `${homePrefix}#games` },
                   { label: "Боты и плагины", href: `${homePrefix}#workshop` },
                   { label: "Моя история", href: `${homePrefix}#timeline` },
-                  { label: "Работа в командах", href: `${homePrefix}#production` },
                   { label: "Все проекты", href: "/projects" },
                 ].map((link) => (
                   <li key={link.label}>

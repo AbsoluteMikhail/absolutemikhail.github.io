@@ -13,16 +13,16 @@ const TimelineSection = () => (
     <div className="container mx-auto px-6">
       <div className="exhibition-header">
         <div>
-          <SectionBadge>Личная хронология · с 2015 года</SectionBadge>
+          <SectionBadge>Личная хронология · с 2011 года</SectionBadge>
           <SectionTitle>
             <span className="gradient-text">Как я сюда пришёл</span>
             <span className="mt-2 block">и что было по дороге</span>
           </SectionTitle>
         </div>
         <p className="max-w-xl text-base leading-7 text-muted-foreground lg:text-lg">
-          В 2015 году я начал самостоятельно изучать Unreal Engine. Через пять лет
-          он стал профессией. Здесь собраны первые шаги, релизы, кино, победы
-          и преподавание — события, из которых складывался мой путь.
+          Первые четыре года в IT я занимался сетями и инфраструктурой.
+          В 2015-м начал самостоятельно изучать Unreal Engine, а через пять лет
+          разработка игр стала моей профессией.
         </p>
       </div>
       <div className="border-t border-border">
@@ -31,11 +31,12 @@ const TimelineSection = () => (
           return (
             <EntranceArticle
               key={milestone.year}
+              id={milestone.anchor}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45 }}
-              className="grid gap-4 border-b border-border py-7 md:grid-cols-[160px_1fr] md:gap-8 md:py-9 lg:grid-cols-[220px_1fr]"
+              className="grid scroll-mt-20 gap-4 border-b border-border py-7 md:grid-cols-[160px_1fr] md:gap-8 md:py-9 lg:grid-cols-[220px_1fr]"
             >
               <div className="flex items-center gap-4 md:items-start">
                 <span className="gradient-text font-display text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{milestone.year}</span>

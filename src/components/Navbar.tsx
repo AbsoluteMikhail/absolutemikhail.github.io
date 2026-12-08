@@ -50,7 +50,6 @@ const Navbar = () => {
     { label: "Игры", href: "#games" },
     { label: "Академия", href: "/academy" },
     { label: "Менторинг", href: "#mentoring" },
-    { label: "Работа", href: "#production" },
     { label: "История", href: "#timeline" },
   ];
 

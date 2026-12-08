@@ -1,8 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ProofSection from "@/components/ProofSection";
-import ProductionExperienceSection from "@/components/ProductionExperienceSection";
-import EngineeringFoundationSection from "@/components/EngineeringFoundationSection";
 import TimelineSection from "@/components/TimelineSection";
 import GamesSection from "@/components/GamesSection";
 import WorkshopSection from "@/components/WorkshopSection";
@@ -29,8 +27,6 @@ const Mikhail = () => {
       <MentoringSection />
       <MenteeReviewsSection />
       <ProofSection />
-      <ProductionExperienceSection />
-      <EngineeringFoundationSection />
       <TimelineSection />
       <FAQSection />
       <FinalTrustSection />

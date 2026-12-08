@@ -9,6 +9,7 @@ export interface TimelineLink {
 
 export interface Milestone {
   year: string;
+  anchor?: string;
   title: string;
   description: string;
   icon: TimelineIcon;
@@ -21,7 +22,7 @@ export const milestones: Milestone[] = [
     year: "2026",
     title: "Unreal Authorized Instructor",
     description:
-      "Получил статус Unreal Authorized Instructor; G.R.I.B.N.I.K. отмечена наградой «Лучший геймдизайн».",
+      "Получил статус Unreal Authorized Instructor. А G.R.I.B.N.I.K. получила награду «Лучший геймдизайн».",
     icon: "award",
     links: [{ label: "Открыть проект", href: "/projects" }],
   },
@@ -29,7 +30,7 @@ export const milestones: Milestone[] = [
     year: "2025",
     title: "«Золотой орёл» и Сколково",
     description:
-      "Фильм «Воздух», в VP/VFX-производстве которого я участвовал, получил «Золотого орла» за визуальные эффекты. В том же году — резидентство игрового кластера «Сколково».",
+      "Студии XOVP и «Аламбик» получили «Золотого орла» за визуальные эффекты в фильме «Воздух», над которым я работал. В том же году наш игровой проект стал резидентом игрового кластера «Сколково».",
     icon: "award",
     links: [
       { label: "О визуальных эффектах", href: "https://xovp.ru/vozduh" },
@@ -45,9 +46,10 @@ export const milestones: Milestone[] = [
   },
   {
     year: "2024",
+    anchor: "production",
     title: "GamePunk Studio и авторский курс",
     description:
-      "Перешёл к core gameplay и multiplayer коммерческого проекта; выпустил программу «Разработчик игр на Unreal Engine 5 с нуля».",
+      "В GamePunk я занялся механиками для кооператива и PvP на Unreal Engine 5. Подключил облачные сохранения и таблицы лидеров Steam. В том же году выпустил курс «Разработчик игр на Unreal Engine 5 с нуля».",
     icon: "rocket",
     links: [
       {
@@ -70,9 +72,9 @@ export const milestones: Milestone[] = [
   },
   {
     year: "2022",
-    title: "Коммерческий production",
+    title: "Виртуальные съёмки и мир StepApp",
     description:
-      "Работал с Unreal Engine в разных задачах: virtual production фильма «Воздух», интерактивные трансляции и большие пространства в StepApp.",
+      "В XOVP работал над виртуальными съёмками фильма «Воздух» и интерактивными трансляциями. Написал плагин для синхронизации камеры и виртуального освещения. В StepApp настроил подгрузку мира по секторам, чтобы уложиться в ограничения по памяти.",
     icon: "star",
     links: [
       { label: "Производство фильма", href: "https://xovp.ru/vozduh" },
@@ -102,14 +104,29 @@ export const milestones: Milestone[] = [
     year: "2020",
     title: "Unreal становится профессией",
     description:
-      "Начал работать с Unreal Engine коммерчески: игровые механики, AI, VR и первые задачи в рабочих проектах.",
+      "Начал зарабатывать разработкой на Unreal Engine. Делал игровые механики, работал с ИИ и виртуальной реальностью.",
     icon: "rocket",
+  },
+  {
+    year: "2017",
+    anchor: "foundation",
+    title: "Инженер днём, разработчик ночью",
+    description:
+      "В «Тензоре» я руководил командой из трёх инженеров и автоматизировал обработку данных на Python. Четыре года подряд становился лучшим инженером компании.",
+    icon: "star",
   },
   {
     year: "2015",
     title: "Начало пути в Unreal Engine",
     description:
       "Самостоятельно осваивал движок, C++ и игровые системы, собирал первые собственные прототипы.",
+    icon: "star",
+  },
+  {
+    year: "2011",
+    title: "Первая работа в IT",
+    description:
+      "Начинал системным администратором. Настраивал рабочие места и сети. В 2014 году перешёл в MAYKOR, где обслуживал инфраструктуру банков, торговых сетей и операторов связи.",
     icon: "star",
   },
 ];

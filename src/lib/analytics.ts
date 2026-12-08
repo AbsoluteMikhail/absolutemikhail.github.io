@@ -1,3 +1,4 @@
+import type { MentoringFormat } from "@/content/mentoring";
 import { getAnalyticsChoice, isAnalyticsExcluded } from "@/lib/privacyPreferences";
 
 const googleId = "G-ZXRCS636DL";
@@ -11,10 +12,11 @@ type AnalyticsWindow = Window & {
 };
 let started = false;
 
-type AnalyticsEvent = "project_open" | "video_start" | "video_progress" | "video_complete" | "contact_open" | "contact_select";
+export type ContactPlacement = "header" | "contact" | `mentoring_${MentoringFormat | "help"}`;
+type AnalyticsEvent = "mentoring_price_view" | "project_open" | "video_start" | "video_progress" | "video_complete" | "contact_open" | "contact_select";
 type AnalyticsParameters = {
   project_id?: string;
-  placement?: "header" | "contact" | "project_card";
+  placement?: ContactPlacement | "project_card";
   contact_method?: "telegram" | "max" | "discord" | "email";
   video_percent?: number;
 };

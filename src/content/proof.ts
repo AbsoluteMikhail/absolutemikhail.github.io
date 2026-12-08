@@ -17,8 +17,8 @@ export const proofItems: ProofItem[] = [
     icon: "experience",
     value: `${profileExperience.unrealYears} лет`,
     label: `в экосистеме Unreal Engine;\n${profileExperience.commercialYears}+ лет — в коммерческой разработке`,
-    linkLabel: "Работа в командах",
-    href: "#production",
+    linkLabel: "Моя история",
+    href: "#timeline",
   },
   {
     icon: "instructor",

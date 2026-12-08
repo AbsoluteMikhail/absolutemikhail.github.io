@@ -1,5 +1,5 @@
 import { motionInitial } from "@/lib/motion";
-import { trackAnalytics } from "@/lib/analytics";
+import { trackAnalytics, type ContactPlacement } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import "@/components/studio-surfaces.css";
 import { useId, useState, type ReactNode, type Ref, type RefObject } from "react";
@@ -21,7 +21,7 @@ import {
 
 interface ContactMessengerProps extends ButtonStyleProps {
   studio?: boolean;
-  analyticsPlacement?: "header" | "contact";
+  analyticsPlacement?: ContactPlacement;
   locale?: "ru" | "en";
   children?: ReactNode;
   message?: string;

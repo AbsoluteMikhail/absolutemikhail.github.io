@@ -14,7 +14,7 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe("hash navigation", () => {
-  it.each(["games", "mentoring", "timeline", "workshop"])("preserves the old portfolio anchor %s and its query", async (anchor) => {
+  it.each(["games", "mentoring", "timeline", "production", "foundation", "workshop"])("preserves the old portfolio anchor %s and its query", async (anchor) => {
     const Location = () => { const location = useLocation(); return <output>{location.pathname + location.search + location.hash}</output>; };
     render(<MemoryRouter initialEntries={[`/?source=bookmark#${anchor}`]}>
       <ScrollToHashElement /><Location />
