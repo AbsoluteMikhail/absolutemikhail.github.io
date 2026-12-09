@@ -25,6 +25,19 @@ afterEach(() => {
 });
 
 describe("asynchronous Academy reader", () => {
+  it("shows a syllabus as lesson plans without advertising zero accessible lessons", async () => {
+    content.load.mockResolvedValue({ body: "План встреч", headings: [] });
+    const { unmount } = render(<MemoryRouter initialEntries={["/academy/unreal-fps/"]}><Academy /></MemoryRouter>);
+    expect(await screen.findByText("занятий в программе")).toBeInTheDocument();
+    expect(screen.queryByText("0 / 40")).not.toBeInTheDocument();
+    unmount();
+
+    render(<MemoryRouter initialEntries={["/academy/topics/unreal-engine/"]}><Academy /></MemoryRouter>);
+    const card = (await screen.findByText("В программе 40 уроков")).closest("a");
+    expect(card).toHaveAttribute("href", "/academy/unreal-fps/");
+    expect(card).toHaveTextContent("Черновик программы");
+  });
+
   it("goes to the top without changing the saved reading progress or leaving the lesson", async () => {
     const saved = JSON.stringify({ [firstPath]: { percent: 62, heading: "practice", savedAt: Date.now() } });
     localStorage.setItem(ACADEMY_PROGRESS_KEY, saved);

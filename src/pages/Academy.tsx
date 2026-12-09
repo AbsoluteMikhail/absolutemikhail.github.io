@@ -25,6 +25,7 @@ import {
   countCourseLessons,
   getAcademyCoursesByTopic,
   getLessonAvailabilityLabel,
+  getLessonStatus,
   groupLessonsByBlock,
   isLessonReady,
   sortAcademyCoursesByUpdated,
@@ -119,9 +120,13 @@ const formatLessonCount = (count: number) => {
   return `${count} уроков`;
 };
 
+const hasOnlyLessonPlans = (course: AcademyCourse) =>
+  course.lessons.length > 0 && course.lessons.every((lesson) => getLessonStatus(lesson) === "Программа занятия");
+
 const CourseMeta = ({ course }: { course: AcademyCourse }) => {
   const { planned, available } = countCourseLessons(course);
-  const showSplitCounts = planned > 0 && available !== planned;
+  const plansOnly = hasOnlyLessonPlans(course);
+  const showSplitCounts = !plansOnly && available !== planned;
 
   return (
     <div className="grid gap-3 sm:grid-cols-3">
@@ -138,7 +143,7 @@ const CourseMeta = ({ course }: { course: AcademyCourse }) => {
           <>
             <p className="text-2xl font-display font-bold">{planned || 1}</p>
             <p className="text-xs uppercase tracking-widest text-muted-foreground">
-              {planned ? formatLessonCount(planned).replace(/^\d+\s/, "") : "материал"}
+              {plansOnly ? "занятий в программе" : planned ? formatLessonCount(planned).replace(/^\d+\s/, "") : "материал"}
             </p>
           </>
         )}
@@ -178,11 +183,13 @@ const formatMaterialCount = (count: number) => {
 const AcademyCover = ({
   alt,
   className = "",
+  loading = "lazy",
   sizes = "(min-width: 1024px) 760px, calc(100vw - 3rem)",
   src,
 }: {
   alt?: string;
   className?: string;
+  loading?: "eager" | "lazy";
   sizes?: string;
   src?: string;
 }) => {
@@ -195,7 +202,7 @@ const AcademyCover = ({
         alt={alt || "Обложка материала"}
         className="h-full w-full object-cover"
         decoding="async"
-        loading="lazy"
+        loading={loading}
         sizes={"srcSet" in image ? sizes : undefined}
         src={src}
         {...image}
@@ -269,6 +276,7 @@ const CourseCard = ({ course }: { course: AcademyCourse }) => {
           {(() => {
             const { planned, available } = countCourseLessons(course);
             if (!planned) return "материалы";
+            if (hasOnlyLessonPlans(course)) return `В программе ${formatLessonCount(planned)}`;
             if (available !== planned) {
               return `${available} доступно · ${formatLessonCount(planned)} в каталоге`;
             }
@@ -407,6 +415,7 @@ const CoursePage = ({ course, content }: { course: AcademyCourse; content: Acade
         <AcademyCover
           alt={course.coverAlt}
           className="mb-6 aspect-video rounded-lg border border-border"
+          loading="eager"
           src={course.cover}
         />
         <div className="mb-8 rounded-lg border border-border bg-card/30 p-5">

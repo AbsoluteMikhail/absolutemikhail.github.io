@@ -71,6 +71,11 @@ export const publicImageMeta: Record<string, { width: number; height: number; sr
     height: 720,
     srcSet: "/academy/ue-localization/cover-640.webp 640w, /academy/ue-localization/cover.webp 1280w",
   },
+  "/academy/unreal-fps/cover.webp": {
+    width: 1600,
+    height: 900,
+    srcSet: "/academy/unreal-fps/cover-640.webp 640w, /academy/unreal-fps/cover.webp 1600w",
+  },
   "/academy/unreal-for-programmers/cover-malena-blueprint.webp": {
     width: 1600,
     height: 900,
