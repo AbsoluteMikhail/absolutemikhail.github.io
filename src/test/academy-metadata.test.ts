@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { academyLessonRedirects } from "@/constants/academyLessonRedirects";
 import { academyCourses, academyTopics } from "@/lib/academy";
 import { getAcademyMetadata, getAcademyRoute } from "@/lib/academyRoutes";
 import { resolvePageMetadata } from "@/lib/resolvePageMetadata";
@@ -21,6 +22,18 @@ describe("Academy route metadata", () => {
 
   it("uses the lesson number from the syllabus even with a lesson zero", () => {
     expect(getAcademyMetadata("/academy/unreal-for-programmers/04-arkanoid-game-rules").title).toContain("— урок 4 |");
+  });
+
+  it("keeps bookmarks on the same topic after adding Arkanoid bonuses", () => {
+    const base = "/academy/unreal-for-programmers/";
+    const lessons = academyCourses.find(course => course.slug === "unreal-for-programmers")!.lessons;
+    expect(lessons[5].slug).toBe("05-arkanoid-components-bonuses");
+    for (const [index, lesson] of lessons.entries()) {
+      if (index < 6 || index > 34) continue;
+      const previous = String(index - 1).padStart(2, "0") + lesson.slug.slice(2);
+      expect(academyLessonRedirects.get(base + previous)).toBe(base + lesson.slug);
+      expect(getAcademyMetadata(base + lesson.slug).title).toContain(`— урок ${index} |`);
+    }
   });
 
   it("resolves trailing slashes and excludes unknown or overlong routes from indexing", () => {
