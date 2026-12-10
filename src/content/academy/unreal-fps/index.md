@@ -9,7 +9,7 @@ tags: Unreal Engine 5.8, Blueprint, FPS
 topics: unreal-engine
 status: Черновик программы
 cover: /academy/unreal-fps/cover.webp
-coverAlt: Малена в красной косынке опирается на робота с красным глазом. За ними в заводском депо ждёт трамвай.
+coverAlt: Малена в красной косынке улыбается, а одноглазый робот смотрит на неё. Позади них в депо стоит красный трамвай.
 order: 9
 updated: 2026-12-10
 ---
