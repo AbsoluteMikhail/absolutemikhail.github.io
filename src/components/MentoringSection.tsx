@@ -55,7 +55,7 @@ const MentoringSection = () => {
           </SectionTitle>
           <p className="max-w-3xl text-base leading-7 text-muted-foreground md:text-lg">
             Хотите перейти с Blueprint на C++, разобраться в чужом коде или выбрать архитектуру для своей игры?
-            Помогу и начинающим разработчикам, и командам. За час разберём одну задачу и решим, как двигаться дальше.
+            Помогу и начинающим разработчикам, и командам. На созвоне разберём вашу задачу и решим, как двигаться дальше.
           </p>
           <a href="#mentee-reviews" className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline-offset-4 hover:underline">
             Отзывы учеников <ArrowDown aria-hidden="true" className="h-4 w-4" />
@@ -91,9 +91,9 @@ const MentoringSection = () => {
                   <p className="text-sm leading-relaxed text-muted-foreground">{pkg.description}</p>
                 </div>
 
-                <div className="mb-4 flex flex-wrap items-baseline gap-2">
+                <div className="mb-4 flex flex-col items-start gap-2">
                   <MentoringPrice price={pkg.price} placement={placement} />
-                  <span className="text-sm font-medium text-muted-foreground">/ {pkg.duration}</span>
+                  <span className="text-balance text-sm font-medium leading-6">{pkg.duration}</span>
                 </div>
 
                 <p className="mb-5 border-b border-border/50 pb-5 text-sm leading-6">
@@ -144,7 +144,8 @@ const MentoringSection = () => {
               Опишите задачу в двух словах. Подскажу, какой формат подойдёт и нужна ли вам платная встреча.
             </p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Полный аудит проекта в стоимость встречи не входит. Если понадобится больше времени, обсудим это заранее.
+              В стоимость разбора проекта и архитектурной сессии входит подготовка по вашей задаче.
+              Полный аудит проекта обсуждаем отдельно.
             </p>
           </div>
           <ContactMessenger analyticsPlacement="mentoring_help" message={mentoringHelpMessage} variant="outline" className="shrink-0 self-start lg:self-center">
