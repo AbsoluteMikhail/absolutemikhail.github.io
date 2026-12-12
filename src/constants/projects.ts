@@ -91,6 +91,7 @@ export interface Project {
   id: number;
   slug: string;
   title: string;
+  searchSubtitle?: string;
   genre: string;
   year: string;
   cover: string;
@@ -136,6 +137,7 @@ export const projects: Project[] = [
   {
     id: 2,
     slug: "duelant",
+    searchSubtitle: "симулятор дуэлей",
     previewUrl: duelantPreview,
     title: "DUELANT",
     genre: "Duel Simulator",
@@ -172,6 +174,7 @@ export const projects: Project[] = [
   {
     id: 5,
     slug: "dixotomia",
+    searchSubtitle: "разработка ИИ для VR-шутера",
     previewUrl: dixotomiaPreview,
     title: "Dixotomia",
     genre: "VR Action Shooter",
@@ -204,6 +207,7 @@ export const projects: Project[] = [
   {
     id: 1,
     slug: "gribnik",
+    searchSubtitle: "хоррор в стиле PSX",
     previewUrl: gribnikPreview,
     title: "G.R.I.B.N.I.K. в лесу дураков",
     genre: "FPS / Horror",
@@ -233,6 +237,7 @@ export const projects: Project[] = [
   {
     id: 3,
     slug: "kolobok-protiv-yascherov",
+    searchSubtitle: "арканоид с сюжетом о защите Руси",
     previewUrl: kolobokPreview,
     title: "КОЛОБОК против ЯЩЕРОВ",
     genre: "Arcade / Arkanoid",
@@ -260,6 +265,7 @@ export const projects: Project[] = [
   {
     id: 4,
     slug: "star-nomad",
+    searchSubtitle: "экшен по мотивам эпоса «Урал-батыр»",
     previewUrl: starNomadPreview,
     title: "ЗВЁЗДНЫЙ КОЧЕВНИК",
     genre: "Top-down Action",
@@ -288,6 +294,7 @@ export const projects: Project[] = [
   {
     id: 8,
     slug: "malenastrom",
+    searchSubtitle: "стратегия про захват Земли искусственным интеллектом",
     title: "MALENASTROM",
     genre: "Incremental / Strategy",
     year: "2026",
@@ -322,6 +329,7 @@ export const projects: Project[] = [
   {
     id: 6,
     slug: "moonshine-mayhem",
+    searchSubtitle: "боты и оптимизация сетевого шутера",
     previewUrl: moonshineMayhemPreview,
     title: "Moonshine Mayhem",
     genre: "Multiplayer FPS",
@@ -347,6 +355,7 @@ export const projects: Project[] = [
   {
     id: 7,
     slug: "knitted-and-inflatable",
+    searchSubtitle: "приключение с физическими головоломками",
     previewUrl: knittedInflatablePreview,
     title: "ВЯЗАННЫЕ и НАДУВНЫЕ",
     genre: "Physics Adventure",

@@ -68,6 +68,6 @@ export const subscribePrivacySettings = (open: () => void) => {
 };
 
 export const isAnalyticsExcluded = (pathname: string) => {
-  const path = pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const path = pathname.toLowerCase().replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
   return ["/malena/privacy", "/privacy", "/terms", "/en/privacy", "/en/terms", "/music", "/twitch", "/snippet"].includes(path);
 };

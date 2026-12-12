@@ -68,7 +68,13 @@ export default function ProjectExhibit({ project, onSelect, href, featured = fal
         <Heading className={cn("font-display text-2xl font-bold leading-tight tracking-tight transition-colors group-hover:text-primary", featured && "lg:text-4xl")}>{project.title}</Heading>
         {project.role && <p className="mt-3 text-xs font-medium leading-5 text-primary">{project.role}</p>}
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">{project.shortDesc}</p>
-        <span className="exhibition-link mt-4" aria-hidden="true">Подробнее<ArrowUpRight className="h-4 w-4" /></span>
+        {href ? (
+          <span className="exhibition-link mt-4" aria-hidden="true">Подробнее<ArrowUpRight className="h-4 w-4" /></span>
+        ) : (
+          <Link className="exhibition-link relative z-30 mt-4 py-2" to={`/projects/${project.slug}/`} aria-label={`Страница проекта ${project.title}`}>
+            Страница проекта<ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        )}
       </div>
     </EntranceArticle>
   );

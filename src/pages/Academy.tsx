@@ -53,6 +53,7 @@ import { getCourseProgress, useAcademyProgress } from "@/lib/academyProgress";
 import { ProgressLabel, SavedReadingProgress } from "@/components/academy/SavedReadingProgress";
 
 const academyContainerClassName = "mx-auto w-full max-w-[1240px] px-6";
+const readingTitleClassName = "mb-4 scroll-mt-24 font-display text-[clamp(1.875rem,8vw,2.25rem)] font-bold leading-tight hyphens-auto [overflow-wrap:anywhere] md:text-5xl";
 const readingLayoutClassName = cn(academyContainerClassName, "grid gap-6 py-8 lg:grid-cols-[320px_minmax(0,760px)] lg:gap-12 lg:py-10 xl:grid-cols-[384px_minmax(0,760px)]");
 
 const AcademyShell = ({ children }: { children: React.ReactNode }) => (
@@ -360,6 +361,11 @@ const AcademyHome = () => (
 
 const TopicPage = ({ topic }: { topic: AcademyTopic }) => {
   const courses = sortAcademyCoursesByUpdated(getAcademyCoursesByTopic(topic.slug));
+  const starters = topic.starters?.filter(item => {
+    const course = courses.find(candidate => candidate.slug === item.course);
+    const lesson = course?.lessons.find(candidate => candidate.slug === item.lesson);
+    return course && lesson && isLessonReady(course, lesson);
+  });
 
   return (
     <AcademyShell>
@@ -381,6 +387,21 @@ const TopicPage = ({ topic }: { topic: AcademyTopic }) => {
           <p className="text-lg leading-8 text-muted-foreground">{topic.description}</p>
           {topic.introduction && <p className="mt-5 border-l-2 border-primary pl-5 leading-7 text-muted-foreground">{topic.introduction}</p>}
         </section>
+
+        {starters && starters.length > 0 && (
+          <section aria-labelledby="topic-start" className="mb-12">
+            <h2 className="mb-4 font-display text-2xl font-bold" id="topic-start">С чего начать</h2>
+            <ul className="max-w-3xl divide-y divide-border border-y border-border">
+              {starters.map(({ course, lesson, label }) => (
+                <li key={`${course}/${lesson}`}>
+                  <Link className="group flex items-center justify-between gap-4 py-3 font-medium hover:text-primary" to={`/academy/${course}/${lesson}/`}>
+                    {label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-accent group-hover:text-primary" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="topic-materials">
           <div className="mb-6 flex items-end justify-between gap-4">
@@ -420,7 +441,7 @@ const CoursePage = ({ course, content }: { course: AcademyCourse; content: Acade
         />
         <div className="mb-8 rounded-lg border border-border bg-card/30 p-5">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-primary">{course.format}</p>
-          <h1 id={slugify(course.title)} tabIndex={-1} className="mb-4 scroll-mt-24 font-display text-4xl font-bold leading-tight md:text-5xl">{course.title}</h1>
+          <h1 id={slugify(course.title)} tabIndex={-1} className={readingTitleClassName}>{course.title}</h1>
           <p className="text-lg leading-8 text-muted-foreground">{course.description}</p>
         </div>
 
@@ -548,7 +569,7 @@ const LessonPage = ({ course, lesson, content }: { course: AcademyCourse; lesson
               </span>
             ) : null}
           </div>
-          <h1 id={slugify(lesson.meta.title)} tabIndex={-1} className="mb-4 scroll-mt-24 font-display text-4xl font-bold leading-tight md:text-5xl">{lesson.meta.title}</h1>
+          <h1 id={slugify(lesson.meta.title)} tabIndex={-1} className={readingTitleClassName}>{lesson.meta.title}</h1>
           <p className="text-lg leading-8 text-muted-foreground">{lesson.meta.description}</p>
         </div>
 

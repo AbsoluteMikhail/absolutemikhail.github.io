@@ -13,6 +13,12 @@
     <link rel="preload" href="/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       (function () {
+        // Pages also serves each directory's HTML file directly. Match the router URL before startup.
+        if (location.pathname.endsWith("/index.html")) {
+          var page = new URL(location.href);
+          page.pathname = page.pathname.slice(0, -"index.html".length);
+          history.replaceState(history.state, "", page.href);
+        }
         var KEY = "gamepunk-theme-v1";
         var MAX_AGE = 180 * 24 * 60 * 60 * 1000;
         var path = location.pathname.replace(/\/+$/, "").toLowerCase() || "/";

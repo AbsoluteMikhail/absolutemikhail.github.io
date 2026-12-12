@@ -26,6 +26,7 @@ describe("main navigation", () => {
       <Navbar /><SiteFooter projectsPage={path !== "/mikhail/"} />
     </MemoryRouter>);
     expect(screen.getByRole("link", { name: "Игры" })).toHaveAttribute("href", href);
+    expect(container.querySelector('nav a[href="/mentoring/"]')).toHaveTextContent("Менторинг");
     expect(screen.getByRole("link", { name: "Проекты" })).toHaveAttribute("href", href);
 
     const toggle = screen.getByRole("button", { name: "Открыть меню" });

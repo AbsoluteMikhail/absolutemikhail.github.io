@@ -1,4 +1,4 @@
-import { getAcademyCourse, getAcademyCoursesByTopic, getAcademyLesson, getAcademyTopic, getLatestAcademyUpdate, academyCourses, type AcademyCourse, type AcademyLesson, type AcademyTopic } from "@/lib/academy";
+import { getAcademyCourse, getAcademyCoursesByTopic, getAcademyLesson, getAcademyTopic, getLatestAcademyUpdate, getLessonStatus, academyCourses, type AcademyCourse, type AcademyLesson, type AcademyTopic } from "@/lib/academy";
 import { absoluteUrl, canonicalUrl, findRouteMetadata, normalizePathname, notFoundMetadata } from "@/constants/routeMetadata.js";
 import { publicImageMeta } from "@/lib/publicImageMeta";
 import type { PageMetadata } from "@/lib/pageMetadata";
@@ -71,6 +71,15 @@ const courseList = (courses: readonly AcademyCourse[]) => ({
   })),
 });
 
+const lessonPageTitle = (course: AcademyCourse, lesson: AcademyLesson) => {
+  const subject = lesson.meta.seoTitle?.trim() || lesson.meta.title;
+  const status = getLessonStatus(lesson);
+  const format = status === "Анонс" ? "анонс занятия" : status?.toLowerCase() ?? "материал";
+  const context = course.topics.includes("unreal-engine") && !/\b(?:Unreal|UEFN|UE[45]?)\b/i.test(subject)
+    ? "Unreal Engine" : academyIdentity.siteName;
+  return `${subject} — ${format} ${lesson.order} | ${context}`;
+};
+
 export const getAcademyMetadata = (pathname: string): PageMetadata => {
   const route = getAcademyRoute(pathname);
   if (route.type === "notFound") return notFoundMetadata;
@@ -87,9 +96,9 @@ export const getAcademyMetadata = (pathname: string): PageMetadata => {
       structuredData: courseList(academyCourses),
     };
   }
-  const title = route.type === "topic" ? `${route.topic.title} — материалы`
-    : route.type === "course" ? route.course.title
-    : `${route.lesson.meta.title} — урок ${route.lesson.order}`;
+  const title = route.type === "lesson" ? lessonPageTitle(route.course, route.lesson)
+    : route.type === "course" ? `${route.course.title} | ${academyIdentity.siteName}`
+    : `${route.topic.title} — материалы | ${academyIdentity.siteName}`;
   const description = route.type === "topic" ? route.topic.description
     : route.type === "course" ? route.course.description : route.lesson.meta.description;
   if (route.type === "topic") {
@@ -100,7 +109,7 @@ export const getAcademyMetadata = (pathname: string): PageMetadata => {
       breadcrumbs.push({ name: route.lesson.meta.title, pathname: `/academy/${route.course.slug}/${route.lesson.slug}` });
     }
   }
-  const base = { ...academyIdentity, title: `${title} | Absolute Mikhail Academy`, description, robots: "index, follow", breadcrumbs };
+  const base = { ...academyIdentity, title, description, robots: "index, follow", breadcrumbs };
   if (route.type === "topic") {
     const courses = getAcademyCoursesByTopic(route.topic.slug);
     return {

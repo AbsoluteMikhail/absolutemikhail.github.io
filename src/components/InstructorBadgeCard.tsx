@@ -6,6 +6,7 @@ import {
   instructorBadgeSrc,
   instructorBadgeSrcSet,
   instructorBadgeWidth,
+  instructorCredentialUrl,
 } from "@/constants/instructorBadge";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +16,7 @@ const InstructorBadgeCard = forwardRef<HTMLAnchorElement, InstructorBadgeCardPro
   (
     {
       className,
-      href = "https://credential.unrealengine.com/b0a726a2-6749-4f13-a1c9-8ebfcc3d6034",
+      href = instructorCredentialUrl,
       rel = "noopener noreferrer",
       target = "_blank",
       ...props

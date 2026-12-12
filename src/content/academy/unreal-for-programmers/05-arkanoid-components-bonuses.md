@@ -2,6 +2,7 @@
 type: lesson
 course: unreal-for-programmers
 title: Арканоид — компоненты, наследование и бонусы
+seoTitle: Бонусы и компонент здоровья в арканоиде на Blueprint
 description: Подключаем HUD с очками и жизнями, выносим общий запас здоровья в Actor Component и собираем выпадение двух бонусов.
 block: Первые шаги в Unreal Engine
 status: Урок

@@ -21,7 +21,18 @@ describe("Academy route metadata", () => {
   });
 
   it("uses the lesson number from the syllabus even with a lesson zero", () => {
+    expect(getAcademyMetadata("/academy/unreal-for-programmers/00-installation").title).toContain("установка Unreal Engine — урок 0 |");
     expect(getAcademyMetadata("/academy/unreal-for-programmers/04-arkanoid-game-rules").title).toContain("— урок 4 |");
+  });
+
+  it("distinguishes announcements, plans and lessons without renaming the article", () => {
+    const lesson = getAcademyMetadata("/academy/data-driven-speed-modifiers/01-data-assets-spasli-boloto/");
+    expect(lesson.title).toBe("Модификаторы скорости в Blueprint с помощью Data Assets — урок 1 | Unreal Engine");
+    expect(lesson.structuredData?.headline).toBe("Data Assets спасли моё болото");
+    expect(getAcademyMetadata("/academy/ue-cpp-blueprint-devs/01-ue-cpp-environment/").title)
+      .toContain("Unreal Engine C++ — анонс занятия 1 |");
+    expect(getAcademyMetadata("/academy/unreal-fps/22-search/").title).toContain("— программа занятия 22 | Unreal Engine");
+    expect(getAcademyMetadata("/academy/ai-intro/01-first-steps/").title).toContain("— урок 1 | Absolute Mikhail Academy");
   });
 
   it("keeps bookmarks on the same topic after adding Arkanoid bonuses", () => {
@@ -32,7 +43,8 @@ describe("Academy route metadata", () => {
       if (index < 6 || index > 34) continue;
       const previous = String(index - 1).padStart(2, "0") + lesson.slug.slice(2);
       expect(academyLessonRedirects.get(base + previous)).toBe(base + lesson.slug);
-      expect(getAcademyMetadata(base + lesson.slug).title).toContain(`— урок ${index} |`);
+      const format = lesson.meta.status === "Урок" ? "урок" : "программа занятия";
+      expect(getAcademyMetadata(base + lesson.slug).title).toContain(`— ${format} ${index} |`);
     }
   });
 

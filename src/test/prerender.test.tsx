@@ -21,6 +21,26 @@ const parseMarkup = (html: string) => {
 };
 
 describe("readable server rendering", () => {
+  it("links both studio locales and the portfolio to game pages without JavaScript", async () => {
+    for (const [path, label] of [["/", "Все игры GamePunk"], ["/en/", "All GamePunk games (RU)"]]) {
+      const doc = parseMarkup(await render(path));
+      expect(doc.querySelector('a[href="/games/"]')?.textContent?.trim()).toBe(label);
+    }
+    const profile = parseMarkup(await render("/mikhail/"));
+    expect(profile.querySelector('#games a[href="/projects/duelant/"]')).not.toBeNull();
+    expect(profile.querySelector('#games button[aria-label="Подробнее о проекте DUELANT"]')).not.toBeNull();
+  });
+
+  it("links the Unreal Engine topic directly to practical lessons", async () => {
+    const doc = parseMarkup(await render("/academy/topics/unreal-engine/"));
+    const links = doc.querySelectorAll('section[aria-labelledby="topic-start"] a');
+    expect(Array.from(links, link => link.getAttribute("href"))).toEqual([
+      "/academy/unreal-for-programmers/01-blueprint-lamp/",
+      "/academy/unreal-for-programmers/02-ball-and-bricks/",
+      "/academy/data-driven-speed-modifiers/01-data-assets-spasli-boloto/",
+    ]);
+  });
+
   it.each([
     ["ru", ["ДЕЛАЕМ", "ИГРЫ", "С ХАРАКТЕРОМ"]],
     ["en", ["WE MAKE", "GAMES", "WITH ATTITUDE"]],
@@ -44,7 +64,7 @@ describe("readable server rendering", () => {
     expect(personal.querySelector("h1")?.textContent).toContain("MIKHAIL");
   });
   it.each([
-    "/", "/mikhail/", "/projects/", "/projects/duelant/", "/snippet/", "/privacy/", "/terms/",
+    "/", "/mikhail/", "/mentoring/", "/projects/", "/projects/duelant/", "/snippet/", "/privacy/", "/terms/",
     "/malena/privacy/", "/academy/ai-intro/01-first-steps/",
   ])("renders %s with its content ready and no invisible entrance state", async (path) => {
     const doc = parseMarkup(await render(path));

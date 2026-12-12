@@ -1,0 +1,106 @@
+.mentor-page .container { max-width: 1280px; }
+.mentor-hero, .mentor-outro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #faf8f4;
+  background: #0c0d12;
+}
+.mentor-hero {
+  display: grid;
+  align-items: center;
+  min-height: clamp(590px, 45vw, 800px);
+  padding-block: clamp(64px, 6vw, 112px);
+}
+.mentor-summit {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 54%;
+}
+.mentor-author { display: inline-flex; gap: 14px; align-items: center; }
+.mentor-author img {
+  border-radius: 50%;
+  border: 1px solid #fff5;
+  object-fit: cover;
+  object-position: center 26%;
+  height: 52px;
+}
+.mentor-author span { color: #c3bfc7; font-size: 13px; }
+.mentor-author strong { color: white; display: block; font-size: 17px; letter-spacing: -.02em; }
+.mentor-author:hover strong, .mentor-page .mentor-prices:hover { color: #ff9552; }
+.mentor-hero h1 {
+  margin-block: 36px 24px;
+  font: 800 clamp(3rem, 5.85vw, 6.8rem)/1.02 Inter, sans-serif;
+  letter-spacing: -.048em;
+}
+.mentor-hero h1 span {
+  display: block;
+  width: fit-content;
+  padding: 0 .025em .11em 0;
+  color: transparent;
+  background: linear-gradient(105deg, #ff5343, #ffa650);
+  background-clip: text;
+}
+.mentor-lead {
+  width: min(45%, 530px);
+  text-wrap: pretty;
+  color: #d3d0d5;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.58;
+}
+.mentor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 36px; }
+.mentor-page .mentor-cta, .mentor-page .mentor-prices {
+  text-transform: none;
+  font: 650 16px/1.35 Inter, sans-serif;
+  letter-spacing: -.015em;
+  gap: 12px;
+}
+.mentor-page .mentor-cta { padding: 17px 24px; color: #170c0c; background: linear-gradient(110deg, #ff6049, #ff9a4f); }
+.mentor-page .mentor-prices { display: inline-flex; align-items: center; min-height: 44px; color: white; }
+.mentor-facts { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding-block: 32px; }
+.mentor-facts > * { color: hsl(var(--muted-foreground)); font-size: 14px; }
+.mentor-facts strong, .mentor-facts span { display: block; color: hsl(var(--foreground)); font-size: clamp(21px, 2.2vw, 32px); font-weight: 720; letter-spacing: -.04em; }
+.mentor-facts span { font-size: clamp(18px, 1.7vw, 26px); }
+.mentor-facts a { color: hsl(var(--primary)); }
+.mentor-facts a:hover span { color: inherit; }
+.mentor-facts svg { display: inline-block; vertical-align: text-bottom; }
+.mentor-page main h2 { font-family: Inter, sans-serif; font-weight: 760; line-height: 1.12; letter-spacing: -.04em; }
+.mentor-voices { background: linear-gradient(115deg, hsl(var(--accent) / .08), transparent 60%), hsl(var(--card) / .55); }
+.mentor-outro { padding-block: clamp(70px, 8vw, 130px); }
+.mentor-outro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0c0d12 18%, transparent 85%), url("../assets/mentoring-summit.webp") center 48% / cover;
+}
+@media (min-width: 1800px) {
+  .mentor-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0c0d12 10%, transparent 65%); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mentor-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0c0d12 5%, #0c0d1299 51%, transparent 65%); }
+  .mentor-summit { object-position: 62% center; }
+  .mentor-lead { width: 53%; }
+  .mentor-actions { gap: 20px; }
+  .mentor-facts > * { max-width: 31%; }
+}
+@media (max-width: 767px) {
+  .mentor-hero { padding-block: 38px clamp(245px, 66vw, 350px); min-height: 0; }
+  .mentor-summit { bottom: 0; height: clamp(290px, 80vw, 418px); object-position: 94% center; mask-image: linear-gradient(transparent, black 24%); }
+  .mentor-hero h1 { font-size: clamp(2.5rem, 10.85vw, 4.2rem); margin-block: 24px 12px; }
+  .mentor-lead { width: 100%; max-width: 30rem; font-size: 16px; }
+  .mentor-actions { margin-top: 22px; gap: 6px 16px; }
+  .mentor-page .mentor-cta, .mentor-page .mentor-prices { font-size: 14px; gap: 6px; }
+  .mentor-page .mentor-cta { padding: 14px 15px; }
+  .mentor-facts { display: grid; grid-template-columns: 2fr 3fr; gap: 18px; padding-block: 24px; }
+  .mentor-facts > * { font-size: 13px; }
+  .mentor-facts a { grid-column: 1/-1; border-top: 1px solid hsl(var(--border)); padding-top: 16px; }
+  .mentor-outro::before { background-position: 60% center; opacity: .35; }
+}
+@media (max-width: 389px) {
+  .mentor-actions { gap: 6px 12px; }
+  .mentor-actions .mentor-cta { padding-inline: 12px; }
+  .mentor-actions .mentor-prices svg { display: none; }
+}

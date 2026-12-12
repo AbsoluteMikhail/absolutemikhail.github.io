@@ -3,6 +3,23 @@ import { canonicalUrl, renderSitemap, trailingPath } from "@/constants/routeMeta
 import { resolvePageMetadata } from "@/lib/resolvePageMetadata";
 
 describe("page metadata", () => {
+  it("gives mentoring a separate searchable route with a provider and social image", async () => {
+    const meta = await resolvePageMetadata("/mentoring/");
+    expect(meta).toMatchObject({
+      robots: "index, follow", image: "/mentoring-social.jpg", imageWidth: 1200, imageHeight: 630,
+      structuredData: {
+        "@type": "Service", url: "https://gamepunk.ru/mentoring/",
+        provider: { "@type": "Person", url: "https://gamepunk.ru/mikhail/" },
+      },
+    });
+    expect(meta.title).not.toBe((await resolvePageMetadata("/mikhail/")).title);
+  });
+  it("keeps the social preview generator out of search while allowing the games catalogue", async () => {
+    expect((await resolvePageMetadata("/snippet/")).robots).toBe("noindex, follow");
+    expect(await resolvePageMetadata("/games/")).toMatchObject({
+      siteName: "GamePunk", image: "/studio-social.png", robots: "index, follow",
+    });
+  });
   it("separates the studio identity from the personal portfolio", async () => {
     const studio = await resolvePageMetadata("/");
     const person = await resolvePageMetadata("/mikhail");
@@ -38,6 +55,8 @@ describe("page metadata", () => {
     const duelant = await resolvePageMetadata("/projects/duelant");
     const dixotomia = await resolvePageMetadata("/projects/dixotomia");
     const kolobok = await resolvePageMetadata("/projects/kolobok-protiv-yascherov");
+    expect(duelant.title).toBe("DUELANT — симулятор дуэлей | GamePunk");
+    expect(dixotomia.title).toBe("Dixotomia — разработка ИИ для VR-шутера | Absolute Mikhail");
     expect(duelant.image).toBeTruthy();
     expect(duelant.imageWidth).toBe(1280);
     expect(duelant.imageHeight).toBe(720);

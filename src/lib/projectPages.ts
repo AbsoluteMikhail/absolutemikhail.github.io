@@ -1,8 +1,8 @@
 import { absoluteUrl, canonicalUrl, findRouteMetadata } from "@/constants/routeMetadata.js";
-import { projects, type Project } from "@/constants/projects";
+import { gamepunkGames, projects, type Project } from "@/constants/projects";
 import type { PageMetadata } from "@/lib/pageMetadata";
 
-export type ProjectPage = Pick<Project, "slug" | "title" | "genre" | "cover" | "coverSrcSet" | "coverWidth" | "coverHeight" | "role" | "caseStudy" | "development" | "screenshots"> & {
+export type ProjectPage = Pick<Project, "slug" | "title" | "searchSubtitle" | "genre" | "cover" | "coverSrcSet" | "coverWidth" | "coverHeight" | "role" | "caseStudy" | "development" | "screenshots"> & {
   category: "Игра";
   description: string;
   body: string;
@@ -67,8 +67,9 @@ export const projectPageMetadata = (project: ProjectPage): PageMetadata => {
   if (project.role?.startsWith("Автор")) data.author = mikhail;
   else if (project.role) data.contributor = mikhail;
 
+  const brand = gamepunkGames.some(game => game.slug === project.slug) ? "GamePunk" : "Absolute Mikhail";
   return {
-    title: `${project.title} — ${project.category} | Absolute Mikhail`,
+    title: `${project.title} — ${project.searchSubtitle ?? project.genre} | ${brand}`,
     description: project.description,
     robots: "index, follow",
     image: project.cover,

@@ -2,6 +2,7 @@
 type: lesson
 course: unreal-for-programmers
 title: Шар и разрушаемые кубы — столкновения, Flow Control и таймеры
+seoTitle: Арканоид на Blueprint. Отскок мяча и разрушение кубов
 description: Доделываем портал, разбираем коллизии и собираем мини-арканоид с отскакивающим шаром, разрушаемыми кубами и спавнером.
 block: Первые шаги в Unreal Engine
 status: Урок

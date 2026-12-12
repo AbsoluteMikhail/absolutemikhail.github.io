@@ -30,6 +30,7 @@ describe("homepage product hierarchy", () => {
     expect(games).not.toBeNull();
     expect(academy).not.toBeNull();
     expect(mentoring).not.toBeNull();
+    expect(mentoring?.querySelector('a[href="/mentoring/"]')).toHaveTextContent("Как проходит менторинг");
     expect(timeline).not.toBeNull();
 
     const position = (node: Element | null) =>

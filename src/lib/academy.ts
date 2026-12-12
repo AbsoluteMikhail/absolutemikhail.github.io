@@ -4,6 +4,7 @@ export type AcademyDocType = "course" | "lesson";
 export type AcademyLessonStatus = "Урок" | "Программа занятия" | "Анонс";
 
 export type AcademyTopic = {
+  starters?: { course: string; lesson: string; label: string }[];
   description: string;
   introduction?: string;
   emptyState: string;
@@ -48,6 +49,11 @@ export const academyTopics: AcademyTopic[] = [
   {
     slug: "unreal-engine",
     title: "Unreal Engine",
+    starters: [
+      { course: "unreal-for-programmers", lesson: "01-blueprint-lamp", label: "Первый Blueprint — включаем свет в лампе" },
+      { course: "unreal-for-programmers", lesson: "02-ball-and-bricks", label: "Собираем арканоид — мяч и разрушаемые кубы" },
+      { course: "data-driven-speed-modifiers", lesson: "01-data-assets-spasli-boloto", label: "Разбираем Data Assets на примере модификаторов скорости" },
+    ],
     description: "От Blueprint до production-систем и масштабируемого gameplay.",
     emptyState: "Здесь появятся курсы, разборы и практические материалы по Unreal Engine.",
   },

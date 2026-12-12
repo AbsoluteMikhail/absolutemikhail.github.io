@@ -2,6 +2,7 @@
 type: lesson
 course: data-driven-speed-modifiers
 title: Data Assets спасли моё болото
+seoTitle: Модификаторы скорости в Blueprint с помощью Data Assets
 description: Собираем в Blueprint систему модификаторов скорости, которая переживает пересечение зон, повторные эффекты и изменение правил без переписывания персонажа.
 block: Практический кейс
 video: 1

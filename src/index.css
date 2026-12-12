@@ -1,5 +1,6 @@
 @import "./fonts.css";
 @import "./pages/studio.css";
+@import "./pages/mentoring.css";
 
 @tailwind base;
 @tailwind components;

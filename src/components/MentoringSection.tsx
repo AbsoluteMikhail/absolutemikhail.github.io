@@ -4,18 +4,26 @@ import { cn } from "@/lib/utils";
 import { EntranceDiv } from "@/components/ui/entrance-motion";
 import { SectionTitle } from "@/components/ui/section-title";
 import { SectionBadge } from "@/components/ui/section-badge";
-import { ArrowDown, Check, MessageCircle, SearchCode, Network } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ContactMessenger } from "@/components/ContactMessenger";
-import { mentoringButtonStyles } from "@/components/ui/button";
-import { mentoringHelpMessage, mentoringPackages, type MentoringFormat } from "@/content/mentoring";
+import { buttonStyles, mentoringButtonStyles } from "@/components/ui/button";
+import { mentoringHelpMessage, mentoringPackages } from "@/content/mentoring";
 
-const packageIcons: Record<MentoringFormat, typeof MessageCircle> = {
-  consultation: MessageCircle,
-  project: SearchCode,
-  architecture: Network,
-};
+const Layers = ({ count }: { count: number }) => (
+  <svg aria-hidden="true" width="70" height="66" viewBox="0 0 70 66" fill="none" stroke="currentColor">
+    {Array.from({ length: count }, (_, i) => (
+      <g key={i} transform={`translate(0 ${-i * 12})`}>
+        <path d="M3 42 35 26 67 42V49L35 65 3 49Z" fill="hsl(var(--card))" />
+        <path d="M3 42 35 26 67 42 35 58Z" fill="currentColor" fillOpacity={i === count - 1 ? .35 : .15} />
+        <path d="M3 42 35 58V65L3 49Z" fill="currentColor" fillOpacity=".55" />
+        <path d="M19 34 51 50M19 50 51 34" strokeOpacity=".7" />
+      </g>
+    ))}
+  </svg>
+);
 
-const MentoringPrice = ({ price, placement }: { price: string; placement: ContactPlacement }) => {
+const MentoringPrice = ({ price, placement, compact }: { price: string; placement: ContactPlacement; compact?: boolean }) => {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!ref.current || typeof IntersectionObserver === "undefined") return;
@@ -28,8 +36,37 @@ const MentoringPrice = ({ price, placement }: { price: string; placement: Contac
     return () => observer.disconnect();
   }, [placement]);
 
-  return <span ref={ref} className="whitespace-nowrap font-display text-3xl font-bold">{price}</span>;
+  return <span ref={ref} className={cn("whitespace-nowrap font-bold", compact ? "text-lg md:text-xl" : "font-display text-3xl")}>{price}</span>;
 };
+
+export const MentoringIntro = () => (
+  <section id="mentoring" className="exhibition-section scroll-mt-20">
+    <div className="container mx-auto grid items-center gap-10 px-6 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionBadge>Индивидуальные встречи</SectionBadge>
+        <SectionTitle>Менторинг по <span className="gradient-text">Unreal Engine</span></SectionTitle>
+        <p className="my-6 max-w-lg leading-7 text-muted-foreground">
+          Хотите перейти с Blueprint на C++, разобраться в чужом коде или выбрать архитектуру для игры?
+          На созвоне разберём вашу задачу и решим, как двигаться дальше.
+        </p>
+        <Link className={buttonStyles({ className: "px-5 text-xs" })} to="/mentoring/">
+          Как проходит менторинг <ArrowRight aria-hidden="true" size={17} />
+        </Link>
+      </div>
+      <div className="divide-y divide-border border-y border-border">
+        {mentoringPackages.map(pkg => (
+          <div className="flex items-center justify-between gap-3 py-5" key={pkg.id}>
+            <div>
+              <h3 className="font-semibold">{pkg.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{pkg.duration}</p>
+            </div>
+            <MentoringPrice compact price={pkg.price} placement={`mentoring_${pkg.id}`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 const MentoringSection = () => {
   return (
@@ -49,14 +86,8 @@ const MentoringSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-12 max-w-4xl"
         >
-          <SectionBadge>Unreal Authorized Instructor · 2026</SectionBadge>
-          <SectionTitle className="mb-6">
-            Менторинг по <span className="gradient-text">Unreal Engine</span>
-          </SectionTitle>
-          <p className="max-w-3xl text-base leading-7 text-muted-foreground md:text-lg">
-            Хотите перейти с Blueprint на C++, разобраться в чужом коде или выбрать архитектуру для своей игры?
-            Помогу и начинающим разработчикам, и командам. На созвоне разберём вашу задачу и решим, как двигаться дальше.
-          </p>
+          <SectionBadge>Работа со мной</SectionBadge>
+          <SectionTitle>Форматы и цены</SectionTitle>
           <a href="#mentee-reviews" className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline-offset-4 hover:underline">
             Отзывы учеников <ArrowDown aria-hidden="true" className="h-4 w-4" />
           </a>
@@ -64,7 +95,6 @@ const MentoringSection = () => {
 
         <div className="grid gap-6 lg:grid-cols-3 lg:gap-y-0">
           {mentoringPackages.map((pkg, index) => {
-            const Icon = packageIcons[pkg.id];
             const placement = `mentoring_${pkg.id}` as const;
             return (
               <EntranceDiv
@@ -74,15 +104,15 @@ const MentoringSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 className={cn(
-                  "flex flex-col rounded-xl border-t-2 p-6 lg:row-span-7 lg:grid lg:grid-rows-subgrid xl:p-7",
+                  "flex flex-col rounded-xl border p-6 lg:row-span-6 lg:grid lg:grid-rows-subgrid xl:p-7",
                   pkg.recommended
                     ? "border-primary bg-gradient-to-b from-primary/10 to-card/35"
-                    : "border-border bg-card/30",
+                    : "border-border bg-card/70",
                 )}
               >
                 <div className="mb-5">
-                  <div className="mb-4 flex items-center justify-between gap-2 text-primary">
-                    <Icon aria-hidden="true" className="h-7 w-7" />
+                  <div className="mb-6 flex items-center justify-between gap-2 text-primary">
+                    <Layers count={index + 1} />
                     {pkg.recommended && (
                       <span className="font-display text-xs font-bold uppercase tracking-wider">Рекомендую</span>
                     )}
@@ -115,15 +145,13 @@ const MentoringSection = () => {
                   ))}
                 </ul>
 
-                <p className="mb-6 border-l-2 border-primary/40 pl-4 text-sm leading-6 text-foreground/90">
-                  <span className="mb-1 block text-xs text-muted-foreground">Например</span>
-                  {pkg.exampleTask}
-                </p>
-
-                <p className="border-t border-border/50 py-5 text-sm leading-6 text-muted-foreground">
-                  <span className="block font-semibold text-foreground">До встречи</span>
-                  {pkg.preparation}
-                </p>
+                <details className="group mb-5 border-y border-border/70 text-sm leading-6">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 font-semibold hover:text-primary [&::-webkit-details-marker]:hidden">
+                    <span>До встречи</span><ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-3 text-muted-foreground">{pkg.preparation}</p>
+                  <p className="mb-5 border-l-2 border-primary/50 pl-3">{pkg.exampleTask}</p>
+                </details>
                 <ContactMessenger
                   analyticsPlacement={placement}
                   message={pkg.telegramMessage}

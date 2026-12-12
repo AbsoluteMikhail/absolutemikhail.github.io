@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { faqItems } from "@/content/faq";
 
 const FAQSection = () => (
-  <section id="faq" className="exhibition-section bg-background">
+    <section id="faq" className="exhibition-section scroll-mt-20 bg-background">
     <div className="container mx-auto grid gap-x-16 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
       <EntranceDiv
         initial={{ opacity: 0, y: 24 }}

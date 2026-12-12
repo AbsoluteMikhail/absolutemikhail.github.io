@@ -8,6 +8,24 @@ import { isStudioPath, studioLocale } from "@/lib/studioLocale";
 export const resolvePageMetadata = async (pathname: string): Promise<PageMetadata> => {
   const path = normalizePathname(pathname);
   if (path === "/mikhail") return homeMetadata();
+  if (path === "/mentoring") {
+    const metadata = findRouteMetadata(path)!;
+    return {
+      ...metadata,
+      breadcrumbs: [
+        { name: "Михаил Ефремов", pathname: "/mikhail" },
+        { name: "Менторинг", pathname: path },
+      ],
+      structuredData: {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Менторинг по Unreal Engine",
+        description: metadata.description,
+        url: canonicalUrl(path),
+        provider: { "@type": "Person", name: "Михаил Ефремов", url: canonicalUrl("/mikhail") },
+      },
+    };
+  }
   if (isStudioPath(path)) {
     const metadata = findRouteMetadata(path)!;
     const language = studioLocale(path);

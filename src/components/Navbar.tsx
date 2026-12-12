@@ -17,6 +17,7 @@ const Navbar = () => {
   const menuId = useId();
   const location = useLocation();
   const isHomePage = location.pathname.replace(/\/+$/, "") === "/mikhail";
+  const isMentoring = location.pathname.replace(/\/+$/, "") === "/mentoring";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -45,11 +46,17 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  const navLinks = [
+  const navLinks = isMentoring ? [
+    { label: "Портфолио", href: "/mikhail" },
+    { label: "Форматы и цены", href: "#mentoring" },
+    { label: "Игры учеников", href: "#student-games" },
+    { label: "Отзывы", href: "#mentee-reviews" },
+    { label: "FAQ", href: "#faq" },
+  ] : [
     { label: "GamePunk", href: "/" },
     { label: "Игры", href: "#games" },
     { label: "Академия", href: "/academy" },
-    { label: "Менторинг", href: "#mentoring" },
+    { label: "Менторинг", href: "/mentoring" },
     { label: "История", href: "#timeline" },
   ];
 
@@ -75,7 +82,7 @@ const Navbar = () => {
         <div className="flex items-center gap-4">
           <div className="hidden items-center gap-8 mr-2 lg:flex">
             {navLinks.map((link) => (
-              isHomePage && link.href.startsWith("#") ? (
+              (isHomePage || isMentoring) && link.href.startsWith("#") ? (
                 <a
                   key={link.label}
                   href={link.href}
@@ -134,7 +141,7 @@ const Navbar = () => {
           >
             <div className="flex flex-col gap-4 p-6">
               {navLinks.map((link) => (
-                isHomePage && link.href.startsWith("#") ? (
+                (isHomePage || isMentoring) && link.href.startsWith("#") ? (
                   <a
                     key={link.label}
                     href={link.href}

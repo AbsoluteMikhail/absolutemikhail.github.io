@@ -2,6 +2,7 @@
 type: lesson
 course: ue-cpp-blueprint-devs
 title: Настройка UE C++ окружения без боли
+seoTitle: Настройка окружения для Unreal Engine C++
 description: Как собрать рабочий C++ workflow в Unreal и перестать бояться билдов.
 block: Блок 1 - Ментальный сдвиг
 video: 1

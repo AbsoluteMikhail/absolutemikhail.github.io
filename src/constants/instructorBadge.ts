@@ -8,4 +8,5 @@ export const instructorBadgeWidth = 640;
 export const instructorBadgeHeight = 513;
 
 export const instructorBadgeNoticeId = "uai-notice";
+export const instructorCredentialUrl = "https://credential.unrealengine.com/b0a726a2-6749-4f13-a1c9-8ebfcc3d6034";
 export const instructorBadgeNotice = "Бейдж Unreal Authorized Instructor используется по лицензии Epic Games. Absolute Academy — независимый авторский проект. Авторизация инструктора не означает, что Epic Games одобряет или спонсирует Академию и её учебные материалы, либо что Академия аффилирована с Epic Games.";

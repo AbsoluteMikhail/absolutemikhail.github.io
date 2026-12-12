@@ -26,9 +26,25 @@ export const routeMetadata = [
     robots: "index, follow",
   },
   {
+    path: "/mentoring",
+    match: "exact",
+    title: "Менторинг по Unreal Engine — Михаил Ефремов",
+    description: "Индивидуальные консультации по Unreal Engine, разбор Blueprint и C++, архитектурные сессии для команд. Форматы, цены, игры подопечных и отзывы учеников.",
+    image: "/mentoring-social.jpg",
+    imageAlt: "Менторинг по Unreal Engine с Михаилом Ефремовым",
+    imageWidth: 1200,
+    imageHeight: 630,
+    robots: "index, follow",
+  },
+  {
     path: "/games",
     match: "exact",
     title: "Игры студии GamePunk",
+    siteName: "GamePunk",
+    image: "/studio-social.png",
+    imageAlt: "GamePunk — Делаем игры с характером",
+    imageWidth: 1200,
+    imageHeight: 630,
     description:
       "Игры студии GamePunk: DUELANT, G.R.I.B.N.I.K., Колобок против ящеров и Звёздный кочевник. Описания и ссылки на игровые площадки.",
     robots: "index, follow",
@@ -106,7 +122,7 @@ export const routeMetadata = [
     title: "Михаил Ефремов | Senior Gameplay Programmer",
     description:
       "Senior Gameplay Programmer и Unreal Authorized Instructor. Unreal Engine, C++, multiplayer, AI и архитектура игровых систем.",
-    robots: "index, follow",
+    robots: "noindex, follow",
   },
 ];
 

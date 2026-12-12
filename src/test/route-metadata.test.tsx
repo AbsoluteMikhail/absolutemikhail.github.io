@@ -27,6 +27,7 @@ describe("client route metadata", () => {
       "/en/terms/",
       "/privacy/",
       "/mikhail/",
+      "/mentoring/",
       "/projects/not-a-game/",
     ];
     render(<MemoryRouter initialEntries={[paths[0]]}>

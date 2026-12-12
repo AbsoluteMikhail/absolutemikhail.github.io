@@ -5,7 +5,7 @@ import TimelineSection from "@/components/TimelineSection";
 import GamesSection from "@/components/GamesSection";
 import WorkshopSection from "@/components/WorkshopSection";
 import AcademySection from "@/components/AcademySection";
-import MentoringSection from "@/components/MentoringSection";
+import { MentoringIntro } from "@/components/MentoringSection";
 import FAQSection from "@/components/FAQSection";
 import MenteeReviewsSection from "@/components/MenteeReviewsSection";
 import FinalTrustSection from "@/components/FinalTrustSection";
@@ -24,7 +24,7 @@ const Mikhail = () => {
       <ReviewsSection />
       <WorkshopSection />
       <AcademySection />
-      <MentoringSection />
+      <MentoringIntro />
       <MenteeReviewsSection />
       <ProofSection />
       <TimelineSection />

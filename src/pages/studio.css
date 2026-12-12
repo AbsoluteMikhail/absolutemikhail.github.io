@@ -151,7 +151,7 @@
 .studio-text-link { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; min-height: 44px; }
 .studio-text-link svg { width: 20px; height: 20px; }
 .studio-text-link:hover { text-decoration-thickness: 2px; }
-.studio-games-link { margin-top: 16px; }
+.studio-games-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
 .studio-manifesto { background: url('../assets/studio/manifesto-paper.webp') center / 100% 100% no-repeat; color: var(--studio-paper); padding-block: 90px 100px; }
 .studio-manifesto-layout { display: grid; grid-template-columns: 1fr 240px; gap: 60px; align-items: center; }
 .studio-manifesto .studio-kicker { color: var(--studio-lime); }

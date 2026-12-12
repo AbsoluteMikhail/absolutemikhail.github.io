@@ -2,6 +2,7 @@
 type: lesson
 course: unreal-for-programmers
 title: Первый Blueprint — лампа с настраиваемым светом
+seoTitle: Как сделать лампу с настраиваемым светом на Blueprint
 description: Соберите лампу на Blueprint, настройте цвет и яркость у её экземпляров и включайте свет при входе персонажа в зону.
 block: Первые шаги в Unreal Engine
 status: Урок

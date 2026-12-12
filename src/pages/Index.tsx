@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ContactMessenger } from "@/components/ContactMessenger";
 import { Button, buttonStyles } from "@/components/ui/button";
@@ -75,7 +75,10 @@ const Index = () => {
             {studioGames.map((project, index) => <StudioGameCard key={project.slug} project={project} index={index} locale={locale} />)}
             <StudioMalenaCard locale={locale} />
           </div>
-          <a className="studio-text-link studio-games-link" href={gamepunkLinks.steam} target="_blank" rel="noopener noreferrer">{copy.moreGames} <ArrowUpRight aria-hidden="true" /></a>
+          <div className="studio-games-links">
+            <Link className="studio-text-link" to="/games/">{copy.allGames} <ArrowRight aria-hidden="true" /></Link>
+            <a className="studio-text-link" href={gamepunkLinks.steam} target="_blank" rel="noopener noreferrer">{copy.moreGames} <ArrowUpRight aria-hidden="true" /></a>
+          </div>
         </section>
 
         <section id="manifesto" className="studio-manifesto" aria-labelledby="studio-manifesto-title">

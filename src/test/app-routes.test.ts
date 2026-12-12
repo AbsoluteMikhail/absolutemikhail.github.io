@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { JSDOM } from "jsdom";
 import { findAppRoute, loadInitialPage } from "@/lib/appRoutes";
 import * as academyLoader from "@/lib/academyContent";
 
@@ -6,12 +8,29 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("shared application routes", () => {
   it.each([
+    ["/index.html", "/"],
+    ["/en/index.html", "/en/"],
+    ["/mentoring/index.html?from=portfolio&x=1#student-games", "/mentoring/?from=portfolio&x=1#student-games"],
+    ["/academy/unreal-for-programmers/index.html", "/academy/unreal-for-programmers/"],
+    ["/projects/duelant/?path=/index.html#test", "/projects/duelant/?path=/index.html#test"],
+    ["/other-index.html", "/other-index.html"],
+  ])("normalizes only a directory index before routing %s", (source, target) => {
+    const origin = "https://gamepunk.ru";
+    const dom = new JSDOM(readFileSync("index.html", "utf8"), { url: origin + source, runScripts: "dangerously" });
+    expect(dom.window.location.href).toBe(origin + target);
+    expect(dom.window.history.length).toBe(1);
+    dom.window.close();
+  });
+
+  it.each([
     ["/", "home"],
     ["/en", "home"],
     ["/en/", "home"],
     ["/en/academy", "notFound"],
     ["/mikhail", "mikhail"],
     ["/mikhail/", "mikhail"],
+    ["/mentoring", "mentoring"],
+    ["/mentoring/", "mentoring"],
     ["/games", "games"],
     ["/games/", "games"],
     ["/projects", "projects"],

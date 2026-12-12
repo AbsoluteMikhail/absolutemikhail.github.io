@@ -2,6 +2,7 @@
 type: lesson
 course: unreal-for-programmers
 title: От симуляции к игре — Pawn, управление и Gameplay Framework
+seoTitle: Управление кареткой в арканоиде через Pawn и Gameplay Framework
 description: Дорабатываем поле кубов, управляем кареткой с клавиатуры и мышью, запускаем один мяч и считаем потери через Event Dispatcher.
 block: Первые шаги в Unreal Engine
 status: Урок

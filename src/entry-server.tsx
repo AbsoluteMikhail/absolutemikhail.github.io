@@ -17,6 +17,7 @@ export const prerenderPaths = [
   "/",
   "/en",
   "/mikhail",
+  "/mentoring",
   "/games",
   "/projects",
   "/snippet",

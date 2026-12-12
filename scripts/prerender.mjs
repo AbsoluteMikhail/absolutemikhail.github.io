@@ -11,6 +11,7 @@ import {
   getPageStructuredData,
   renderSitemap,
   routeMetadata,
+  trailingPath,
 } from "../src/constants/routeMetadata.js";
 
 const distDirectory = resolve("dist");
@@ -160,11 +161,11 @@ const validateHtml = (html, pathname) => {
       throw new Error(`${pathname}: public project and profile pages must be prerendered`);
     }
   }
-  if (pathname === "/mikhail") {
+  if (pathname === "/mikhail" || pathname === "/mentoring") {
     const { document } = new JSDOM(html).window;
     const disclosures = [...document.querySelectorAll("#faq details")];
     if (!disclosures.length || disclosures.some((item) => !item.querySelector("summary") || !item.querySelector("p")?.textContent.trim())) {
-      throw new Error("Homepage FAQ answers must be readable without JavaScript");
+      throw new Error(`${pathname}: FAQ answers must be readable without JavaScript`);
     }
   }
   if (/^\/(en\/)?(privacy|terms)$/.test(pathname)) {
@@ -196,7 +197,7 @@ const validateHtml = (html, pathname) => {
 for (const pathname of outputPaths) {
   const metadata = await resolvePageMetadata(pathname);
   resolvedMetadata.set(pathname, metadata);
-  const renderedMarkup = renderedPaths.has(pathname) ? await render(pathname) : "";
+  const renderedMarkup = renderedPaths.has(pathname) ? await render(trailingPath(pathname)) : "";
   const outputDirectory = pathname === "/"
     ? distDirectory
     : resolve(distDirectory, pathname.slice(1));

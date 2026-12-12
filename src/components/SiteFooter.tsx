@@ -59,7 +59,7 @@ const SiteFooter = ({ projectsPage = false }: SiteFooterProps) => {
               <ul className="space-y-4">
                 {[
                   { label: "Академия", href: "/academy" },
-                  { label: "Менторинг", href: `${homePrefix}#mentoring` },
+                  { label: "Менторинг", href: "/mentoring/" },
                   { label: "Отзывы учеников", href: `${homePrefix}#mentee-reviews` },
                   { label: "Проекты", href: `${homePrefix}#games` },
                   { label: "Боты и плагины", href: `${homePrefix}#workshop` },

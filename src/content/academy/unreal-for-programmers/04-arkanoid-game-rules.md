@@ -2,6 +2,7 @@
 type: lesson
 course: unreal-for-programmers
 title: Арканоид — победа, поражение и новая партия
+seoTitle: Арканоид на Blueprint. Очки, жизни и условия победы
 description: Отлаживаем арканоид на одном кубе. Подписываемся на события, считаем жизни и очки, проверяем победу и поражение через Print String и знакомимся с виджетами UMG.
 block: Первые шаги в Unreal Engine
 status: Урок

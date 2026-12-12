@@ -7,6 +7,7 @@ export const appRoutes = [
   { id: "home", path: "/", load: () => import("@/pages/Index") },
   { id: "home", path: "/en", load: () => import("@/pages/Index") },
   { id: "mikhail", path: "/mikhail", load: () => import("@/pages/Mikhail") },
+  { id: "mentoring", path: "/mentoring", load: () => import("@/pages/Mentoring") },
   { id: "games", path: "/games", load: () => import("@/pages/Games") },
   { id: "projects", path: "/projects", load: () => import("@/pages/Projects") },
   { id: "project", path: "/projects/:slug", load: () => import("@/pages/Project") },

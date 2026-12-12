@@ -129,7 +129,7 @@ describe("analytics choice", () => {
     expect(stopAnalytics()).toBe(false);
   });
 
-  it.each(["/privacy", "/terms", "/en/privacy", "/en/terms/", "/malena/privacy", "/malena/privacy/", "/MALENA/PRIVACY", "/music", "/twitch", "/snippet"])("never starts counters on %s, even with a saved approval", (path) => {
+  it.each(["/privacy", "/terms", "/en/privacy", "/en/terms/", "/malena/privacy", "/malena/privacy/", "/MALENA/PRIVACY", "/music", "/twitch", "/snippet", "/snippet/index.html", "/malena/privacy/index.html", "/en/terms/index.html"])("never starts counters on %s, even with a saved approval", (path) => {
     saveAnalyticsChoice("accepted");
     window.history.replaceState(null, "", path);
     render(<MemoryRouter initialEntries={[path]}><PrivacyControls /></MemoryRouter>);
