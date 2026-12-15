@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { telegramCommunityUrl } from "@/constants/contactLinks";
+import { gamepunkLinks, telegramCommunityUrl } from "@/constants/contactLinks";
 import { ContactMessenger } from "@/components/ContactMessenger";
 import LegalLinks from "@/components/LegalLinks";
 import InstructorBadgeNotice from "@/components/InstructorBadgeNotice";
@@ -34,7 +34,7 @@ const SiteFooter = ({ projectsPage = false }: SiteFooterProps) => {
               </p>
               <div className="flex gap-2">
                 {[
-                  { icon: YoutubeIcon, href: "https://www.youtube.com/@Absolute-Unreal", label: "YouTube" },
+                  { icon: YoutubeIcon, href: gamepunkLinks.youtube, label: "YouTube" },
                   { icon: TwitchIcon, href: "https://www.twitch.tv/absolutemikhail", label: "Twitch" },
                   { icon: DiscordIcon, href: "https://discord.gg/NkwZ8pqyS6", label: "Discord-сообщество" },
                   { icon: SteamIcon, href: "https://store.steampowered.com/developer/GamePunk-Studio", label: "Steam" },

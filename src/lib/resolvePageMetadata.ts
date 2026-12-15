@@ -1,4 +1,4 @@
-import { telegramCommunityUrl } from "@/constants/contactLinks";
+import { gamepunkLinks, telegramCommunityUrl } from "@/constants/contactLinks";
 import { canonicalUrl, findRouteMetadata, normalizePathname, notFoundMetadata, siteUrl } from "@/constants/routeMetadata.js";
 import type { PageMetadata } from "@/lib/pageMetadata";
 import { isStudioPath, studioLocale } from "@/lib/studioLocale";
@@ -79,7 +79,7 @@ const homeMetadata = (): PageMetadata => {
         url: "https://credential.unrealengine.com/b0a726a2-6749-4f13-a1c9-8ebfcc3d6034",
       },
       sameAs: [
-        "https://www.youtube.com/@Absolute-Unreal",
+        gamepunkLinks.youtube,
         "https://www.twitch.tv/absolutemikhail",
         "https://discord.gg/NkwZ8pqyS6",
         "https://store.steampowered.com/developer/GamePunk-Studio",

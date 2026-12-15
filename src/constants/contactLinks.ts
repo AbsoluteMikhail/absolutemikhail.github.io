@@ -8,7 +8,7 @@ export const gamepunkLinks = {
   steam: "https://store.steampowered.com/developer/GamePunk-Studio/",
   linkedin: "https://www.linkedin.com/company/106789897",
   x: "https://x.com/AbsoluteMikhail",
-  youtube: "https://www.youtube.com/@Absolute-Unreal",
+  youtube: "https://www.youtube.com/@Absolute_Unreal",
 } as const;
 
 export const encodedContactLinks = {

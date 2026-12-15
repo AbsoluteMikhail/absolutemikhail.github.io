@@ -2,7 +2,7 @@ import { EntranceDiv, EntranceParagraph, EntrancePageTitle } from "@/components/
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-import { telegramCommunityUrl } from "@/constants/contactLinks";
+import { gamepunkLinks, telegramCommunityUrl } from "@/constants/contactLinks";
 import { gameProjectCount, gameProjectCountLabel } from "@/constants/portfolioStats";
 import heroPhoto from "@/assets/hero-photo.webp";
 import {
@@ -244,7 +244,7 @@ const HeroSection = () => {
             className="flex flex-wrap gap-1 sm:gap-2"
           >
             {[
-              { icon: YoutubeIcon, href: "https://www.youtube.com/@Absolute-Unreal", label: "YouTube" },
+              { icon: YoutubeIcon, href: gamepunkLinks.youtube, label: "YouTube" },
               { icon: TwitchIcon, href: "https://www.twitch.tv/absolutemikhail", label: "Twitch" },
               { icon: DiscordIcon, href: "https://discord.gg/NkwZ8pqyS6", label: "Discord-сообщество" },
               { icon: SteamIcon, href: "https://store.steampowered.com/developer/GamePunk-Studio", label: "Steam" },

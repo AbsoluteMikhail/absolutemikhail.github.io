@@ -14,7 +14,7 @@ import {
 } from "@/constants/instructorBadge";
 import { DiscordIcon, MaxIcon, SteamIcon, TelegramIcon, YoutubeIcon, TwitchIcon } from "@/components/SocialIcons";
 import Logo from "@/components/Logo";
-import { decodeContactLink, encodedContactLinks } from "@/constants/contactLinks";
+import { decodeContactLink, encodedContactLinks, gamepunkLinks } from "@/constants/contactLinks";
 
 const OGSnippet = () => {
   const { search } = useLocation();
@@ -154,7 +154,7 @@ const OGSnippet = () => {
           >
             <span className="flex gap-4">
               {[
-                { icon: YoutubeIcon, label: "YouTube", href: "https://www.youtube.com/@Absolute-Unreal" },
+                { icon: YoutubeIcon, label: "YouTube", href: gamepunkLinks.youtube },
                 { icon: TwitchIcon, label: "Twitch", href: "https://www.twitch.tv/absolutemikhail" },
                 { icon: SteamIcon, label: "Steam", href: "https://store.steampowered.com/developer/GamePunk-Studio" },
               ].map((social) => (

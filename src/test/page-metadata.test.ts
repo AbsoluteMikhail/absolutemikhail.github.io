@@ -45,7 +45,7 @@ describe("page metadata", () => {
       alternateName: "Absolute Mikhail",
       jobTitle: "Senior Gameplay Programmer",
     });
-    expect(metadata.structuredData?.sameAs).toContain("https://www.youtube.com/@Absolute-Unreal");
+    expect(metadata.structuredData?.sameAs).toContain("https://www.youtube.com/@Absolute_Unreal");
     expect(metadata.structuredData?.hasCredential).toMatchObject({
       name: "Unreal Authorized Instructor",
     });
