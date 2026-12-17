@@ -7,6 +7,15 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 describe("saved Academy reading", () => {
+  it("retains progress on health without marking the new mouse controls lesson as read", () => {
+    const base = "/academy/unreal-for-programmers/";
+    const saved = { percent: 64, heading: "когда-подбирать-аптечку", savedAt: 100 };
+    for (const old of ["06-health-damage", "07-health-damage"]) {
+      expect(parseAcademyProgress(JSON.stringify({ [base + old]: saved }), 200))
+        .toEqual({ [base + "08-health-damage"]: saved });
+    }
+  });
+
   it("keeps the furthest valid position when a lesson URL changes", () => {
     const old = "/academy/unreal-for-programmers/02-alarm-lights";
     const current = "/academy/unreal-for-programmers/02-ball-and-bricks";

@@ -35,14 +35,21 @@ describe("Academy route metadata", () => {
     expect(getAcademyMetadata("/academy/ai-intro/01-first-steps/").title).toContain("— урок 1 | Absolute Mikhail Academy");
   });
 
-  it("keeps bookmarks on the same topic after adding Arkanoid bonuses", () => {
+  it("keeps both generations of bookmarks on the same topic after inserting ARPG controls", () => {
     const base = "/academy/unreal-for-programmers/";
     const lessons = academyCourses.find(course => course.slug === "unreal-for-programmers")!.lessons;
     expect(lessons[5].slug).toBe("05-arkanoid-components-bonuses");
+    expect(lessons[6].slug).toBe("06-traces-interfaces");
+    expect(lessons[7].slug).toBe("07-click-to-move");
+    expect(lessons[8].slug).toBe("08-health-damage");
+    expect(lessons[35].slug).toBe("35-final-extension");
     for (const [index, lesson] of lessons.entries()) {
-      if (index < 6 || index > 34) continue;
-      const previous = String(index - 1).padStart(2, "0") + lesson.slug.slice(2);
-      expect(academyLessonRedirects.get(base + previous)).toBe(base + lesson.slug);
+      if (index < 6 || index > 35) continue;
+      const oldNumbers = index === 6 ? [5] : index === 7 ? [] : [index - 2, index - 1];
+      for (const number of oldNumbers) {
+        const previous = String(number).padStart(2, "0") + lesson.slug.slice(2);
+        expect(academyLessonRedirects.get(base + previous)).toBe(base + lesson.slug);
+      }
       const format = lesson.meta.status === "Урок" ? "урок" : "программа занятия";
       expect(getAcademyMetadata(base + lesson.slug).title).toContain(`— ${format} ${index} |`);
     }

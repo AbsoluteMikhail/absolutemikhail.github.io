@@ -233,6 +233,7 @@ export const publicImageMeta: Record<string, { width: number; height: number; sr
   },
   "/academy/unreal-for-programmers/templates-feature-packs.webp": { width: 1397, height: 1549 },
   "/academy/unreal-for-programmers/minimal-blueprint-project.webp": { width: 490, height: 228 },
+  "/academy/unreal-for-programmers/third-person-camera-boom.png": { width: 3840, height: 2160 },
   "/academy/unreal-for-programmers/third-person-template.webp": {
     width: 2121,
     height: 1506,

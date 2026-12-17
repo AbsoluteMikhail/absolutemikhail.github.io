@@ -102,7 +102,7 @@ Gameplay Framework — набор классов Unreal Engine, которые �
 
 Проверьте через **Get Controlled Pawn**, что контроллер управляет кареткой. Камеру можно сменить в любой момент через **Set View Target with Blend** у PlayerController. На занятии посмотрели этот вариант, а для вида сверху хватило автоактивации камеры на карте.
 
-**Listen Server** запускает один из игроков и сам играет в этой сессии. **Dedicated Server** запускается отдельно, все игроки подключаются к нему как клиенты. К сетевым правилам вернёмся в [уроке 12](/academy/unreal-for-programmers/12-blueprint-network-state). [Epic Games — Networking Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine)
+**Listen Server** запускает один из игроков и сам играет в этой сессии. **Dedicated Server** запускается отдельно, все игроки подключаются к нему как клиенты. К сетевым правилам вернёмся в [уроке 13](/academy/unreal-for-programmers/13-blueprint-network-state). [Epic Games — Networking Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine)
 
 ### Добавляем действие через Enhanced Input
 

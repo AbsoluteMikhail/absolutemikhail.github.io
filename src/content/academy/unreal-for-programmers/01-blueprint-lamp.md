@@ -340,7 +340,7 @@ Git сохраняет историю проекта, чтобы можно бы
 Найдите `TriggerLamp` в Content Browser, откройте **BP_TriggerLamp** двойным кликом и очистите строку поиска.
 
 :::note Короткая заметка к будущему блоку C++
-Лампа наследуется от **AActor**, а **AActor** — от **UObject**. К свойствам объектов и системе рефлексии вернёмся в [уроке про C++-класс и Blueprint-наследника](/academy/unreal-for-programmers/27-cpp-reflection).
+Лампа наследуется от **AActor**, а **AActor** — от **UObject**. К свойствам объектов и системе рефлексии вернёмся в [уроке про C++-класс и Blueprint-наследника](/academy/unreal-for-programmers/28-cpp-reflection).
 :::
 
 ### Сохраняем Blueprint

@@ -82,7 +82,7 @@ updated: 2026-12-11
 
 Вспомните [дочерний куб](/academy/unreal-for-programmers/02-ball-and-bricks#дочерний-куб-меняет-материал). Он унаследовал реакцию на удар и добавил смену материала. А как дать такую же прочность персонажу, который уже наследуется от `Character`?
 
-Соберём отдельный `BPC_Health` и добавим его в `BP_Cube`. Такой способ собрать объект из частей называется **композицией**. В [седьмом уроке](/academy/unreal-for-programmers/07-health-damage) тот же компонент получат персонаж и мишень.
+Соберём отдельный `BPC_Health` и добавим его в `BP_Cube`. Такой способ собрать объект из частей называется **композицией**. В [восьмом уроке](/academy/unreal-for-programmers/08-health-damage) тот же компонент получат персонаж и мишень.
 
 | Что хотим добавить актору | Какой класс подходит |
 | --- | --- |
@@ -92,7 +92,7 @@ updated: 2026-12-11
 
 ### Собираем BPC_Health
 
-1. В Content Browser выберите **Blueprint Class → Actor Component**. Назовите класс `BPC_Health`. Создайте `MaxHealth` и `CurrentHealth` типа Float, флаг `IsDead` типа Boolean. Для `MaxHealth` включите `Instance Editable` и задайте 2. Отметьте `CurrentHealth` как `Private`. Сделайте функции чтения `GetCurrentHealth` и `IsAlive`, вторая возвращает результат `CurrentHealth > 0`. В `BeginPlay` запишите положительное `MaxHealth` в `CurrentHealth` и сбросьте `IsDead`. Тип Float пригодится в седьмом уроке, когда передадим в компонент `Damage` из `Event AnyDamage`. Для счётчика целых попыток округлим значение перед выводом.
+1. В Content Browser выберите **Blueprint Class → Actor Component**. Назовите класс `BPC_Health`. Создайте `MaxHealth` и `CurrentHealth` типа Float, флаг `IsDead` типа Boolean. Для `MaxHealth` включите `Instance Editable` и задайте 2. Отметьте `CurrentHealth` как `Private`. Сделайте функции чтения `GetCurrentHealth` и `IsAlive`, вторая возвращает результат `CurrentHealth > 0`. В `BeginPlay` запишите положительное `MaxHealth` в `CurrentHealth` и сбросьте `IsDead`. Тип Float пригодится в восьмом уроке, когда передадим в компонент `Damage` из `Event AnyDamage`. Для счётчика целых попыток округлим значение перед выводом.
 2. Добавьте два диспетчера. `OnHealthChanged` передаёт одно число `NewHealth` типа Float. `OnDeath` без параметров сообщает, что прочность закончилась. В конце `BeginPlay` компонента вызовите `OnHealthChanged` с начальным значением, чтобы HUD мог получить его сразу после инициализации. Для проверки выведите имя владельца через `Get Owner → Get Display Name → Print String`. Поставьте на поле два куба и сравните имена.
 3. Создайте функцию `TakeHit` с входом `Damage` типа Float. Подключите `Branch`. Если `IsDead` уже включён или `Damage <= 0`, сразу выйдите из функции. Иначе запишите `Max(CurrentHealth − Damage, 0)` в `CurrentHealth`. Мы разрешим бонусу жизни превысить стартовый запас. При следующем промахе уменьшится именно текущий запас. Ограничение снизу пригодится, когда у куба осталась единица, а удар снимает три.
 4. Запишите результат `CurrentHealth <= 0` в `IsDead` **до вызова диспетчеров**. Вызовите `Call OnHealthChanged` с новым запасом. Затем проверьте `IsDead` через `Branch` и по `True` вызовите `Call OnDeath`. Даже если обработчик тут же попробует нанести ещё один удар, входная проверка его остановит.
