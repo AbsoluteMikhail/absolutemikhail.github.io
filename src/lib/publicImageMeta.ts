@@ -71,6 +71,8 @@ export const publicImageMeta: Record<string, { width: number; height: number; sr
     height: 720,
     srcSet: "/academy/ue-localization/cover-640.webp 640w, /academy/ue-localization/cover.webp 1280w",
   },
+  "/academy/unreal-fps/jump.svg": { width: 1000, height: 520 },
+  "/academy/unreal-fps/first-shot.svg": { width: 960, height: 588 },
   "/academy/unreal-fps/cover.webp": {
     width: 1600,
     height: 900,

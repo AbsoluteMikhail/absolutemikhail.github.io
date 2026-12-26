@@ -31,7 +31,9 @@ describe("Academy route metadata", () => {
     expect(lesson.structuredData?.headline).toBe("Data Assets спасли моё болото");
     expect(getAcademyMetadata("/academy/ue-cpp-blueprint-devs/01-ue-cpp-environment/").title)
       .toContain("Unreal Engine C++ — анонс занятия 1 |");
-    expect(getAcademyMetadata("/academy/unreal-fps/22-search/").title).toContain("— программа занятия 22 | Unreal Engine");
+    expect(getAcademyMetadata("/academy/unreal-fps/24-search/").title).toContain("— программа занятия 24 | Unreal Engine");
+    expect(getAcademyMetadata("/academy/unreal-fps/02-finish/").title).toContain("— урок 2 | Unreal Engine");
+    expect(getAcademyMetadata("/academy/unreal-fps/03-first-shot/").title).toContain("— урок 3 | Unreal Engine");
     expect(getAcademyMetadata("/academy/ai-intro/01-first-steps/").title).toContain("— урок 1 | Absolute Mikhail Academy");
   });
 

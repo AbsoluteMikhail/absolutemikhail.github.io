@@ -27,13 +27,17 @@ afterEach(() => {
 describe("asynchronous Academy reader", () => {
   it("shows a syllabus as lesson plans without advertising zero accessible lessons", async () => {
     content.load.mockResolvedValue({ body: "План встреч", headings: [] });
-    const { unmount } = render(<MemoryRouter initialEntries={["/academy/unreal-fps/"]}><Academy /></MemoryRouter>);
+    const { unmount } = render(<MemoryRouter initialEntries={["/academy/unreal-dedicated-mmo/"]}><Academy /></MemoryRouter>);
     expect(await screen.findByText("занятий в программе")).toBeInTheDocument();
-    expect(screen.queryByText("0 / 40")).not.toBeInTheDocument();
+    expect(screen.queryByText("0 / 16")).not.toBeInTheDocument();
     unmount();
 
     render(<MemoryRouter initialEntries={["/academy/topics/unreal-engine/"]}><Academy /></MemoryRouter>);
-    const card = (await screen.findByText("В программе 40 уроков")).closest("a");
+    const plans = (await screen.findByText("В программе 16 уроков")).closest("a");
+    expect(plans).toHaveAttribute("href", "/academy/unreal-dedicated-mmo/");
+    expect(plans).toHaveTextContent("План курса");
+
+    const card = (await screen.findByText("3 доступно · 44 урока в каталоге")).closest("a");
     expect(card).toHaveAttribute("href", "/academy/unreal-fps/");
     expect(card).toHaveTextContent("Черновик программы");
   });

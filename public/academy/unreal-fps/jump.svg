@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Как достать пятёрку. Вид сбоку</title>
+  <desc id="desc">Первый прыжок ниже края платформы. Второе нажатие около вершины первой дуги поднимает игрока над краем и позволяет приземлиться перед монетой.</desc>
+  <defs>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#283442" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="stripe" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="12" height="28" fill="#ffb24c"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="520" fill="#121921"/>
+  <rect width="1000" height="520" fill="url(#grid)"/>
+  <path d="M0 394H305V504H0M503 174H1000V284H503Z" fill="#354455" stroke="#8495a8" stroke-width="2"/>
+  <path d="M0 394H305M503 174H1000" stroke="#e6edf6" stroke-width="6"/>
+  <path d="M0 415H305M503 195H1000" stroke="url(#stripe)" stroke-width="13"/>
+  <path d="M184 394Q282 254 380 254" stroke="#eff4fd" stroke-width="6" fill="none"/>
+  <path d="M380 254Q422 254 462 279" stroke="#ff8d8d" stroke-width="5" stroke-dasharray="9 9" fill="none"/>
+  <path d="M448 266l28 28m0-28-28 28" stroke="#ff8d8d" stroke-width="6"/>
+  <path d="M380 254Q543 22 706 174" stroke="#67e4c4" fill="none" stroke-width="7"/>
+  <g fill="#121921" stroke-width="6">
+    <circle cx="184" cy="394" r="12" stroke="#eff4fd"/>
+    <circle cx="380" cy="254" r="12" stroke="#67e4c4"/>
+    <circle cx="706" cy="174" r="10" stroke="#67e4c4"/>
+  </g>
+  <circle cx="834" cy="78" r="44" fill="#f3a322" stroke="#ffdf81" stroke-width="6"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#f0f5ff">
+    <text x="834" y="95" font-size="50" text-anchor="middle" fill="#462710">5</text>
+    <text x="37" y="59" font-size="25" letter-spacing="3" fill="#aebed0">ВИД СБОКУ</text>
+    <text x="32" y="348">Прыжок</text>
+    <text x="208" y="158" fill="#67e4c4">Ещё раз</text>
+    <path d="M347 173L377 224" stroke="#67e4c4" stroke-width="3"/>
+    <text x="586" y="251">Верхняя площадка</text>
+    <text x="41" y="469">Старт</text>
+    <text x="542" y="367" fill="#ffaaaa" font-size="28">Одного прыжка</text>
+    <text x="542" y="402" fill="#ffaaaa" font-size="28">не хватит</text>
+    <path d="M483 300L527 353" stroke="#ffaaaa" stroke-width="3"/>
+    <text x="398" y="473" text-anchor="middle" fill="#ffcd84" font-size="26">Провал</text>
+  </g>
+</svg>

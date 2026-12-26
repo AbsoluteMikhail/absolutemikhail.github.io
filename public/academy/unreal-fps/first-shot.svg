@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="588" viewBox="0 0 960 588" role="img" aria-labelledby="name description">
+  <title id="name">Три результата выстрела в тире</title>
+  <desc id="description">Вид сверху. В первом ряду луч проходит мимо панели, во втором упирается в ящик, в третьем попадает в панель и зажигает её.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#283441" stroke-width="2"/>
+    </pattern>
+    <g id="eye" fill="#ecf1f6">
+      <rect x="-32" y="-19" width="41" height="38" rx="6"/>
+      <path d="M14-10L35-23V23L14 10Z"/>
+    </g>
+    <g id="panel" stroke="#b3bfcc" stroke-width="4" fill="#425468">
+      <rect x="-15" y="-45" width="30" height="90" rx="4"/>
+      <path d="M-22-47H22M-22 47H22"/>
+    </g>
+  </defs>
+  <rect width="960" height="588" fill="#111922"/>
+  <rect width="960" height="588" fill="url(#grid)"/>
+  <path d="M34 224H926M34 406H926" stroke="#495a6e" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" fill="#f3f6fa">
+    <text x="34" y="46" font-size="26" letter-spacing="3" fill="#b9c9d8">ВИД СВЕРХУ</text>
+    <g font-size="37">
+      <text x="34" y="133">Пусто</text>
+      <text x="34" y="307">Ящик</text>
+      <text x="34" y="487">Мишень</text>
+    </g>
+    <g font-size="27">
+      <text x="34" y="172" fill="#bed0e5">False</text>
+      <text x="34" y="346" fill="#ffc16e">Cast Failed</text>
+      <text x="34" y="526" fill="#6feac2">LightUp</text>
+    </g>
+  </g>
+  <use href="#eye" x="293" y="138"/>
+  <use href="#eye" x="293" y="316"/>
+  <use href="#eye" x="293" y="496"/>
+  <use href="#panel" x="828" y="155"/>
+  <use href="#panel" x="828" y="316"/>
+  <rect x="548" y="262" width="108" height="108" rx="6" fill="#66432c" stroke="#ffc16e" stroke-width="5"/>
+  <path d="M560 274L644 358M644 274L560 358" stroke="#d99754" stroke-width="7"/>
+  <rect x="795" y="433" width="66" height="126" rx="14" fill="#6feac2" opacity=".14"/>
+  <rect x="813" y="451" width="30" height="90" rx="4" fill="#6feac2" stroke="#ceffef" stroke-width="4"/>
+  <g fill="none" stroke-width="6">
+    <path d="M328 138L908 64" stroke="#bed0e5" stroke-dasharray="14 8"/>
+    <path d="M328 316H548" stroke="#ffc16e"/>
+    <path d="M328 496H813" stroke="#6feac2"/>
+  </g>
+  <circle cx="548" cy="316" r="11" fill="#ffc16e"/>
+  <circle cx="813" cy="496" r="11" fill="#eafff8"/>
+</svg>
